@@ -569,7 +569,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .mini-kpi {
@@ -608,6 +608,99 @@
       color: #e11d2f;
     }
 
+    /* Dual Table Blocks in FPD */
+    .fpd-block {
+      margin-top: 16px;
+      background: #ffffff;
+      border: 2px solid #e0f2fe;
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 4px 12px rgba(12, 74, 110, 0.08);
+    }
+
+    .fpd-block-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .fpd-block-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: #0c4a6e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .fpd-block-sub {
+      font-size: 12px;
+      color: #0369a1;
+      font-weight: 600;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: #fff1f2;
+      border: 2px solid #fecdd3;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .filter-bar label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #9f1239;
+    }
+
+    .filter-input, .filter-select {
+      padding: 8px 12px;
+      border: 2px solid #fda4af;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      background: #ffffff;
+      outline: none;
+      min-width: 220px;
+    }
+
+    .filter-input:focus, .filter-select:focus {
+      border-color: #e11d2f;
+      box-shadow: 0 0 0 3px rgba(225, 29, 47, 0.14);
+    }
+
+    .filter-reset-btn {
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 2px solid #9f1239;
+      background: #ffe4e6;
+      color: #9f1239;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-reset-btn:hover {
+      background: #e11d2f;
+      color: #ffffff;
+    }
+
+    .filter-count {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 800;
+      color: #9f1239;
+    }
+
     /* Tables */
     .table-section {
       margin-top: 18px;
@@ -642,6 +735,10 @@
       background: #9f1239;
     }
 
+    th.fpd-th-blue {
+      background: #0369a1;
+    }
+
     th.num, td.num { text-align: right; }
     th.center, td.center { text-align: center; }
 
@@ -667,6 +764,7 @@
     .badge-champion { background: #e11d2f; }
     .badge-achieved { background: #16a34a; }
     .badge-progress { background: #009fe3; }
+    .badge-unpaid { background: #e11d2f; }
 
     .status-note {
       margin-top: 10px;
@@ -866,8 +964,8 @@
       <div class="sheet-panel">
         <div class="sheet-header">
           <div>
-            <h2>⚠️ Monitoring Sisa Beban FPD CRO</h2>
-            <p>Data real-time langsung dari tab <strong>FPD</strong> Google Sheets</p>
+            <h2>⚠️ Monitoring FPD & Konsumen Belum Bayar</h2>
+            <p>Data real-time dari tab <strong>FPD</strong> • Filter nama CRO aktif hanya pada tabel bawah</p>
           </div>
           <a class="sheet-link-btn" style="background:#e11d2f; border-color:#9f1239;" href="https://docs.google.com/spreadsheets/d/16wUPirwl-UZfr-ao167vxDehFVEcaAyMOqZi4sKwXSk/edit?gid=1807930584#gid=1807930584" target="_blank" rel="noopener">
             ↗ Buka Sheet FPD
@@ -889,21 +987,71 @@
           </div>
         </div>
 
-        <div class="table-scroll">
-          <table>
-            <thead id="fpd-thead">
-              <tr>
-                <th class="center fpd-th">No</th>
-                <th class="fpd-th">Row Labels (CRO)</th>
-                <th class="num fpd-th">Count of LOAN</th>
-                <th class="center fpd-th">%</th>
-                <th class="center fpd-th">Target Minimal / Sisa</th>
-              </tr>
-            </thead>
-            <tbody id="fpd-tbody">
-              <tr><td colspan="5" class="center">Memuat data FPD dari Google Sheets...</td></tr>
-            </tbody>
-          </table>
+        <!-- TABEL ATAS: Ringkasan Beban FPD per CRO (Tidak terpengaruh filter tabel bawah) -->
+        <div class="fpd-block">
+          <div class="fpd-block-header">
+            <div class="fpd-block-title">📋 Tabel Atas — Ringkasan Beban FPD per CRO</div>
+            <div class="fpd-block-sub">Seluruh data rekap CRO tetap tampil penuh</div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead id="fpd-top-thead">
+                <tr>
+                  <th class="center fpd-th-blue">No</th>
+                  <th class="fpd-th-blue">Nama CRO</th>
+                  <th class="num fpd-th-blue">Count of LOAN</th>
+                  <th class="center fpd-th-blue">%</th>
+                  <th class="center fpd-th-blue">Target Minimal / Sisa</th>
+                </tr>
+              </thead>
+              <tbody id="fpd-top-tbody">
+                <tr><td colspan="5" class="center">Memuat tabel atas FPD...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TABEL BAWAH: Daftar Konsumen FPD Belum Bayar (Hanya tabel ini yang difilter) -->
+        <div class="fpd-block" style="border-color:#fecdd3;">
+          <div class="fpd-block-header">
+            <div class="fpd-block-title" style="color:#9f1239;">🔎 Tabel Bawah — Konsumen FPD Belum Bayar (Per CRO)</div>
+            <div class="fpd-block-sub" style="color:#be123c;">Ketik atau pilih nama CRO untuk mencari konsumen FPD yang belum bayar</div>
+          </div>
+
+          <div class="filter-bar">
+            <label for="fpd-cro-search">Cari / Filter Nama CRO:</label>
+            <input
+              type="text"
+              id="fpd-cro-search"
+              class="filter-input"
+              placeholder="Ketik nama CRO..."
+              oninput="applyFPDBottomFilter()"
+            />
+            <select id="fpd-cro-select" class="filter-select" onchange="onSelectCROFilter()">
+              <option value="">-- Semua Nama CRO --</option>
+            </select>
+            <button type="button" class="filter-reset-btn" onclick="resetFPDBottomFilter()">Reset Filter</button>
+            <span class="filter-count" id="fpd-bottom-count">Menampilkan 0 data</span>
+          </div>
+
+          <div class="table-scroll">
+            <table>
+              <thead id="fpd-bottom-thead">
+                <tr>
+                  <th class="center fpd-th">No</th>
+                  <th class="fpd-th">Nama CRO</th>
+                  <th class="fpd-th">Konsumen / Keterangan</th>
+                  <th class="num fpd-th">Count of LOAN</th>
+                  <th class="center fpd-th">%</th>
+                  <th class="center fpd-th">Target Minimal / Sisa</th>
+                  <th class="center fpd-th">Status Bayar</th>
+                </tr>
+              </thead>
+              <tbody id="fpd-bottom-tbody">
+                <tr><td colspan="7" class="center">Memuat tabel bawah FPD...</td></tr>
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
     </div>
@@ -955,6 +1103,8 @@
       { no: 12, name: "DAYANG APRILLITA",         target: 50000000,  actual: 18000000,  gap: -32000000,  ach: 36 },
       { no: 13, name: "YULYA ISMAWATI",           target: 30000000,  actual: 11478062,  gap: -18521938,  ach: 38 }
     ];
+
+    let fpdBottomRecords = [];
 
     const towerEl = document.getElementById("tower-windows");
     for (let i = 0; i < 32; i++) {
@@ -1339,6 +1489,79 @@
       return count > 0;
     }
 
+    function populateCRODropdown(croNames) {
+      const selectEl = document.getElementById("fpd-cro-select");
+      const currentVal = selectEl.value;
+      const uniqueNames = [...new Set(croNames.filter(n => n && n.trim() !== ""))].sort((a, b) =>
+        a.localeCompare(b, "id")
+      );
+
+      selectEl.innerHTML = `<option value="">-- Semua Nama CRO (${uniqueNames.length}) --</option>`;
+      uniqueNames.forEach(name => {
+        const opt = document.createElement("option");
+        opt.value = name;
+        opt.textContent = name;
+        selectEl.appendChild(opt);
+      });
+
+      if (uniqueNames.includes(currentVal)) {
+        selectEl.value = currentVal;
+      }
+    }
+
+    function onSelectCROFilter() {
+      const selectEl = document.getElementById("fpd-cro-select");
+      const searchEl = document.getElementById("fpd-cro-search");
+      searchEl.value = selectEl.value;
+      applyFPDBottomFilter();
+    }
+
+    function resetFPDBottomFilter() {
+      document.getElementById("fpd-cro-search").value = "";
+      document.getElementById("fpd-cro-select").value = "";
+      applyFPDBottomFilter();
+    }
+
+    function applyFPDBottomFilter() {
+      const keyword = String(document.getElementById("fpd-cro-search").value || "")
+        .trim()
+        .toLowerCase();
+      const tbody = document.getElementById("fpd-bottom-tbody");
+      const countLabel = document.getElementById("fpd-bottom-count");
+
+      const filtered = fpdBottomRecords.filter(item => {
+        if (!keyword) return true;
+        return String(item.cro || "").toLowerCase().includes(keyword);
+      });
+
+      countLabel.textContent = `Menampilkan ${filtered.length} dari ${fpdBottomRecords.length} data`;
+
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="7" class="center">Tidak ada data konsumen FPD belum bayar untuk CRO "${keyword}".</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = "";
+      filtered.forEach((item, idx) => {
+        const pctStr = String(item.pct || "-");
+        const remStr = String(item.rem || "-");
+        const pctCls = pctStr.startsWith("-") ? "neg" : "";
+        const remCls = remStr.startsWith("-") ? "neg" : (!isNaN(Number(remStr)) && Number(remStr) > 0 ? "pos" : "");
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="center">${idx + 1}</td>
+          <td style="font-weight:800; color:#0c4a6e;">${item.cro || "-"}</td>
+          <td>${item.consumer || "-"}</td>
+          <td class="num neg">${formatID(item.loan)}</td>
+          <td class="center ${pctCls}">${pctStr}</td>
+          <td class="center ${remCls}">${remStr}</td>
+          <td class="center"><span class="badge badge-unpaid">${item.status || "Belum Bayar"}</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
     function renderFPDRows(rawRows) {
       const rows = trimEmptyTrailingCols(rawRows);
       if (!rows.length) return false;
@@ -1351,19 +1574,15 @@
       );
       if (headerIdx === -1) headerIdx = 0;
 
-      const headers = rows[headerIdx];
-      const thead = document.getElementById("fpd-thead");
-      const tbody = document.getElementById("fpd-tbody");
+      const topTbody = document.getElementById("fpd-top-tbody");
+      topTbody.innerHTML = "";
 
-      thead.innerHTML = `<tr><th class="center fpd-th">No</th>${headers
-        .map((h, idx) => `<th class="fpd-th ${idx > 0 ? "center" : ""}">${h || "Kolom " + (idx + 1)}</th>`)
-        .join("")}</tr>`;
-
-      tbody.innerHTML = "";
       let rowNum = 0;
       let totalLoan = 0;
       let highestLoan = -1;
       let highestCRO = "-";
+      const croList = [];
+      const builtBottomItems = [];
 
       for (let i = headerIdx + 1; i < rows.length; i++) {
         const r = rows[i];
@@ -1374,31 +1593,57 @@
         if (!isGrandTotal) rowNum++;
 
         const loanVal = cleanNumber(r[1]);
-        if (!isGrandTotal && loanVal > 0) {
-          totalLoan += loanVal;
-          if (loanVal > highestLoan) {
-            highestLoan = loanVal;
-            highestCRO = `${label} (${loanVal})`;
+        const pctVal = r[2] !== undefined && r[2] !== "" ? String(r[2]).trim() : "-";
+        const remVal = r[3] !== undefined && r[3] !== "" ? String(r[3]).trim() : "-";
+
+        if (!isGrandTotal) {
+          croList.push(label);
+          if (loanVal > 0) {
+            totalLoan += loanVal;
+            if (loanVal > highestLoan) {
+              highestLoan = loanVal;
+              highestCRO = `${label} (${loanVal})`;
+            }
+          }
+
+          // Jika sheet memiliki kolom konsumen/status tambahan (misal kolom E/F), ambil sebagai detail konsumen belum bayar
+          const extraConsumer = r[4] !== undefined && String(r[4]).trim() !== "" ? String(r[4]).trim() : "";
+          const extraStatus = r[5] !== undefined && String(r[5]).trim() !== "" ? String(r[5]).trim() : "FPD Belum Bayar";
+
+          if (loanVal > 0 || extraConsumer) {
+            builtBottomItems.push({
+              cro: label,
+              consumer: extraConsumer || `Beban FPD (${loanVal} Loan)`,
+              loan: loanVal,
+              pct: pctVal,
+              rem: remVal,
+              status: extraStatus
+            });
           }
         }
 
         const tr = document.createElement("tr");
         if (isGrandTotal) {
-          tr.style.background = "#ffe4e6";
+          tr.style.background = "#e0f2fe";
           tr.style.fontWeight = "900";
         }
 
-        let cellsHtml = `<td class="center">${isGrandTotal ? "Σ" : rowNum}</td>`;
-        for (let c = 0; c < headers.length; c++) {
-          const val = r[c] !== undefined && r[c] !== "" ? String(r[c]) : "-";
-          let cls = c > 0 ? "center" : "";
-          if (val.startsWith("-")) cls += " neg";
-          else if (!isNaN(Number(val)) && Number(val) > 0 && c >= 3) cls += " pos";
-          cellsHtml += `<td class="${cls}">${val}</td>`;
-        }
-        tr.innerHTML = cellsHtml;
-        tbody.appendChild(tr);
+        const pctCls = pctVal.startsWith("-") ? "neg" : "";
+        const remCls = remVal.startsWith("-") ? "neg" : (!isNaN(Number(remVal)) && Number(remVal) > 0 ? "pos" : "");
+
+        tr.innerHTML = `
+          <td class="center">${isGrandTotal ? "Σ" : rowNum}</td>
+          <td style="font-weight:${isGrandTotal ? "900" : "700"};">${label}</td>
+          <td class="num ${loanVal > 0 ? "neg" : ""}">${formatID(loanVal)}</td>
+          <td class="center ${pctCls}">${pctVal}</td>
+          <td class="center ${remCls}">${remVal}</td>
+        `;
+        topTbody.appendChild(tr);
       }
+
+      fpdBottomRecords = builtBottomItems;
+      populateCRODropdown(croList);
+      applyFPDBottomFilter();
 
       document.getElementById("fpd-total-loan").textContent = formatID(totalLoan);
       document.getElementById("fpd-total-cro").textContent = rowNum + " CRO";
