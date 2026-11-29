@@ -100,6 +100,31 @@
       color: #fde047;
     }
 
+    .sync-btn {
+      background: #fde047;
+      color: #7c2d12;
+      border: 2px solid #fff;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 6px 16px rgba(124, 45, 18, 0.25);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .sync-btn:hover {
+      background: #fef08a;
+      transform: translateY(-1px);
+    }
+
+    .sync-btn:active {
+      transform: translateY(0);
+    }
+
     /* Main Grid */
     .main-grid {
       display: grid;
@@ -537,6 +562,7 @@
 
       <div class="header-actions">
         <div class="date-box">🗓️ <span id="live-date">Memuat tanggal...</span></div>
+        <button class="sync-btn" id="btn-sync" type="button" onclick="syncFromGoogleSheets(true)">🔄 Sync Sekarang</button>
       </div>
     </div>
 
@@ -903,36 +929,37 @@
     }
 
     function cleanNumber(val) {
+      if (typeof val === "number") return Math.round(val);
       if (!val) return 0;
-      const cleaned = val.replace(/,/g, "").replace(/%/g, "").trim();
+      const cleaned = String(val).replace(/,/g, "").replace(/%/g, "").replace(/Rp/gi, "").trim();
       if (!cleaned || cleaned === "-") return 0;
       return Math.round(parseFloat(cleaned)) || 0;
     }
 
-    function loadFromCSVText(csvText, sourceLabel) {
-      const lines = csvText.split(/\r?\n/).map(parseCSVLine);
+    function applyRows(rows, sourceLabel) {
       const parsedSales = [];
 
-      for (let i = 0; i < lines.length; i++) {
-        const row = lines[i];
+      for (let i = 0; i < rows.length; i++) {
+        const row = rows[i];
         if (!row || row.length < 6) continue;
 
-        if (row[1] && row[1].toUpperCase().includes("SEBULU + SMD KOTA")) {
+        const col1 = String(row[1] || "").trim();
+        if (col1.toUpperCase().includes("SEBULU + SMD KOTA")) {
           currentSummary = {
-            teamName: row[1],
+            teamName: col1,
             target: cleanNumber(row[2]),
             actual: cleanNumber(row[3]),
             gap: cleanNumber(row[4]),
             achievement: cleanNumber(row[5])
           };
+          document.getElementById("sub-branch").textContent = `${col1} • PT. KB Finansia Multi Finance`;
         }
 
         const noVal = parseInt(row[0], 10);
-        const nameVal = (row[1] || "").trim();
-        if (!isNaN(noVal) && noVal > 0 && nameVal.length > 1) {
+        if (!isNaN(noVal) && noVal > 0 && col1.length > 1) {
           parsedSales.push({
             no: noVal,
-            name: nameVal,
+            name: col1,
             target: cleanNumber(row[2]),
             actual: cleanNumber(row[3]),
             gap: cleanNumber(row[4]),
@@ -943,35 +970,84 @@
 
       if (parsedSales.length > 0) {
         currentSales = parsedSales;
-        document.getElementById("data-source-note").textContent = "Sumber data: " + sourceLabel;
+        const timeStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        document.getElementById("data-source-note").textContent =
+          `Sumber data: ${sourceLabel} • Terakhir sinkron: ${timeStr} (Auto-sync tiap 30 detik)`;
         renderDashboard();
-      } else {
-        renderDashboard();
+        return true;
+      }
+      return false;
+    }
+
+    const SHEET_ID = "16wUPirwl-UZfr-ao167vxDehFVEcaAyMOqZi4sKwXSk";
+    const SHEET_GID = "111500474";
+    const GOOGLE_SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${SHEET_GID}`;
+
+    // Jalur cadangan JSONP via Google Visualization API (bekerja bahkan jika dibuka dari file lokal)
+    function fetchViaGVizJSONP() {
+      return new Promise((resolve, reject) => {
+        const oldScript = document.getElementById("gviz-jsonp-script");
+        if (oldScript) oldScript.remove();
+
+        window.google = window.google || {};
+        window.google.visualization = window.google.visualization || {};
+        window.google.visualization.Query = {
+          setResponse: function (resp) {
+            if (!resp || resp.status === "error" || !resp.table) {
+              reject(new Error("GViz gagal"));
+              return;
+            }
+            const rows = resp.table.rows.map(r =>
+              (r.c || []).map(cell => (cell && cell.v !== null && cell.v !== undefined ? cell.v : ""))
+            );
+            resolve(rows);
+          }
+        };
+
+        const script = document.createElement("script");
+        script.id = "gviz-jsonp-script";
+        script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${SHEET_GID}&tqx=out:json&t=${Date.now()}`;
+        script.onerror = () => reject(new Error("Gagal memuat script Google Sheets"));
+        document.body.appendChild(script);
+      });
+    }
+
+    async function syncFromGoogleSheets(isManual = false) {
+      const btn = document.getElementById("btn-sync");
+      if (isManual && btn) {
+        btn.textContent = "⏳ Menyinkronkan...";
+        btn.disabled = true;
+      }
+
+      try {
+        // Jalur 1: Ambil CSV langsung
+        const res = await fetch(`${GOOGLE_SHEET_CSV_URL}&t=${Date.now()}`, { cache: "no-store" });
+        if (!res.ok) throw new Error("CSV gagal");
+        const text = await res.text();
+        const rows = text.split(/\r?\n/).map(parseCSVLine);
+        if (!applyRows(rows, "Google Sheets (Live)")) throw new Error("Data CSV kosong");
+      } catch (errCsv) {
+        try {
+          // Jalur 2: Fallback GViz JSONP
+          const gvizRows = await fetchViaGVizJSONP();
+          if (!applyRows(gvizRows, "Google Sheets (Live)")) throw new Error("Data GViz kosong");
+        } catch (errGviz) {
+          document.getElementById("data-source-note").textContent =
+            "Sumber data: Data lokal (pastikan Google Sheets diset 'Anyone with the link can view')";
+          renderDashboard();
+        }
+      } finally {
+        if (isManual && btn) {
+          btn.textContent = "🔄 Sync Sekarang";
+          btn.disabled = false;
+        }
       }
     }
 
-    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/16wUPirwl-UZfr-ao167vxDehFVEcaAyMOqZi4sKwXSk/edit?gid=111500474#gid=111500474";
-
-function syncFromGoogleSheets() {
-  fetch(GOOGLE_SHEET_CSV_URL + "&t=" + Date.now())
-    .then(res => {
-      if (!res.ok) throw new Error("Gagal mengambil data Google Sheets");
-      return res.text();
-    })
-    .then(text => loadFromCSVText(text, "Google Sheets (Live)"))
-    .catch(() => {
-      document.getElementById("data-source-note").textContent =
-        "Sumber data: Data lokal (pastikan akses Google Sheets 'Anyone with the link can view')";
-      renderDashboard();
-    });
-}
-
-// Ambil data pertama kali saat halaman dibuka
-syncFromGoogleSheets();
-
-// Otomatis cek update dari Google Sheets setiap 5 menit (300000 ms)
-setInterval(syncFromGoogleSheets, 300000);
-      });
+    // Render awal & jalankan sinkronisasi otomatis setiap 30 detik
+    renderDashboard();
+    syncFromGoogleSheets(false);
+    setInterval(() => syncFromGoogleSheets(false), 30000);
   </script>
 </body>
 </html>
