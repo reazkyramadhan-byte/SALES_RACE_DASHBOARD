@@ -847,13 +847,15 @@
       reader.readAsText(file);
     });
 
-    fetch("./data.csv?v=" + Date.now())
-      .then(res => {
-        if (!res.ok) throw new Error("Tidak ada data.csv");
-        return res.text();
-      })
-      .then(text => loadFromCSVText(text, "File GitHub (data.csv)"))
-      .catch(() => renderDashboard());
+    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/16wUPirwl-UZfr-ao167vxDehFVEcaAyMOqZi4sKwXSk/edit?gid=111500474#gid=111500474 ";
+
+fetch(GOOGLE_SHEET_CSV_URL + "&t=" + Date.now())
+  .then(res => {
+    if (!res.ok) throw new Error("Gagal mengambil data Google Sheets");
+    return res.text();
+  })
+  .then(text => loadFromCSVText(text, "Google Sheets (Live)"))
+  .catch(() => renderDashboard());
   </script>
 </body>
 </html>
