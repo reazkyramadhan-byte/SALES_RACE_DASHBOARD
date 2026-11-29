@@ -47,7 +47,7 @@
       box-shadow: 0 8px 20px rgba(124, 45, 18, 0.3);
     }
 
-    /* Wadah Gambar Logo Kreditplus */
+    /* Wadah Logo Kreditplus */
     .kp-logo-img-wrap {
       display: flex;
       align-items: center;
@@ -59,11 +59,10 @@
       flex-shrink: 0;
     }
 
-    .kp-logo-img {
-      height: 40px;
+    .kp-logo-svg {
+      height: 44px;
       width: auto;
       display: block;
-      object-fit: contain;
     }
 
     .brand-title {
@@ -511,9 +510,23 @@
   <div class="container">
     <div class="topbar">
       <div class="brand-box">
-        <!-- Gambar Logo Kreditplus Baru dari File images.png -->
+        <!-- Logo Kreditplus PT. KB Finansia Multi Finance -->
         <div class="kp-logo-img-wrap">
-          <img src="./images.png" alt="Logo Kreditplus PT. KB Finansia Multi Finance" class="kp-logo-img" />
+          <svg class="kp-logo-svg" viewBox="0 0 360 115" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="kreditplus PT. KB Finansia Multi Finance">
+            <!-- kredit (biru) -->
+            <text x="4" y="66" fill="#009fe3" font-family="Arial Black, Segoe UI, sans-serif" font-weight="900" font-size="64" letter-spacing="-2">kredit</text>
+            <!-- plus (merah miring) -->
+            <text x="195" y="66" fill="#e11d2f" font-family="Trebuchet MS, Segoe UI, sans-serif" font-weight="700" font-style="italic" font-size="62" letter-spacing="-2">plus</text>
+            <!-- 3 titik merah kanan atas -->
+            <circle cx="332" cy="18" r="8" fill="#e11d2f"/>
+            <circle cx="344" cy="34" r="8" fill="#e11d2f"/>
+            <circle cx="326" cy="44" r="8" fill="#e11d2f"/>
+            <!-- ikon kb kuning di kiri bawah -->
+            <path d="M12 88 L36 106 M34 86 L12 108 M24 84 L24 110" stroke="#f5b817" stroke-width="4" stroke-linecap="round"/>
+            <path d="M36 86 V108 M36 99 C43 94, 51 96, 50 103 C49 109, 41 110, 36 107" fill="none" stroke="#f5b817" stroke-width="3.5" stroke-linecap="round"/>
+            <!-- PT. KB FINANSIA MULTI FINANCE -->
+            <text x="60" y="105" fill="#1e1b18" font-family="Arial, Segoe UI, sans-serif" font-weight="800" font-size="16.5" letter-spacing="0.4">PT. KB FINANSIA MULTI FINANCE</text>
+          </svg>
         </div>
 
         <div>
@@ -616,7 +629,6 @@
   </div>
 
   <script>
-    // Tampilkan hari, tanggal, bulan, dan tahun berjalan secara otomatis
     function renderLiveDate() {
       const now = new Date();
       const formatted = now.toLocaleDateString("id-ID", {
@@ -629,7 +641,6 @@
     }
     renderLiveDate();
 
-    // Data cadangan jika koneksi Google Sheets sedang offline
     let currentSummary = {
       teamName: "SEBULU + SMD KOTA",
       target: 1000000000,
@@ -654,7 +665,6 @@
       { no: 13, name: "YULYA ISMAWATI",           target: 30000000,  actual: 11478062,  gap: -18521938,  ach: 38 }
     ];
 
-    // Isi jendela gedung sekali saja
     const towerEl = document.getElementById("tower-windows");
     for (let i = 0; i < 32; i++) {
       const pane = document.createElement("div");
