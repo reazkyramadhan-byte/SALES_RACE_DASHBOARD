@@ -32,7 +32,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .brand-box {
@@ -47,7 +47,6 @@
       box-shadow: 0 8px 20px rgba(12, 74, 110, 0.32);
     }
 
-    /* Wadah Logo Kreditplus */
     .kp-logo-img-wrap {
       display: flex;
       align-items: center;
@@ -121,11 +120,64 @@
       transform: translateY(-1px);
     }
 
-    .sync-btn:active {
-      transform: translateY(0);
+    /* Navigation Menu Bar */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      background: rgba(12, 74, 110, 0.88);
+      padding: 8px;
+      border-radius: 16px;
+      border: 2px solid rgba(245, 184, 23, 0.75);
+      box-shadow: 0 6px 18px rgba(12, 74, 110, 0.24);
     }
 
-    /* Main Grid */
+    .nav-btn {
+      flex: 1;
+      min-width: 170px;
+      padding: 11px 18px;
+      border: 2px solid transparent;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #e0f2fe;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(180deg, #f5b817 0%, #eab308 100%);
+      color: #0c4a6e;
+      border-color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-btn.active.fpd-tab {
+      background: linear-gradient(180deg, #e11d2f 0%, #be123c 100%);
+      color: #ffffff;
+      border-color: #fde047;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    /* Main Grid (Dashboard View) */
     .main-grid {
       display: grid;
       grid-template-columns: 275px 1fr 355px;
@@ -259,7 +311,6 @@
       border: 1px solid rgba(255, 255, 255, 0.65);
     }
 
-    /* Tali & Karakter Pendaki */
     .climber-node {
       position: absolute;
       display: flex;
@@ -292,7 +343,6 @@
       transform: scaleX(-1);
     }
 
-    /* Garis Tali dari Puncak Gedung ke Pendaki */
     .rope-line {
       position: absolute;
       top: 4px;
@@ -335,7 +385,6 @@
       50% { transform: translateY(-5px) rotate(-2deg); }
     }
 
-    /* Area Pelataran Bawah (Tim yang Menunggu & Bersiap Naik) */
     .ground-base {
       margin: 0 -14px;
       background: linear-gradient(180deg, #0284c7 0%, #0369a1 38%, #0c4a6e 39%, #082f49 100%);
@@ -464,7 +513,102 @@
       border-radius: 999px;
     }
 
-    /* Bottom Table */
+    /* Sheet Views (Apply Limit & FPD) */
+    .sheet-panel {
+      background: rgba(255, 255, 255, 0.98);
+      border: 2px solid #bae6fd;
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 12px 28px rgba(12, 74, 110, 0.22);
+    }
+
+    .sheet-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid #e0f2fe;
+    }
+
+    .sheet-header h2 {
+      font-size: 20px;
+      font-weight: 900;
+      color: #0c4a6e;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sheet-header p {
+      font-size: 13px;
+      color: #0369a1;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .sheet-link-btn {
+      background: #009fe3;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      border: 2px solid #0c4a6e;
+      transition: background 0.2s ease;
+    }
+
+    .sheet-link-btn:hover {
+      background: #0284c7;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .mini-kpi {
+      background: #f0f9ff;
+      border: 2px solid #bae6fd;
+      border-left: 5px solid #009fe3;
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .mini-kpi.red-accent {
+      background: #fff1f2;
+      border-color: #fecdd3;
+      border-left-color: #e11d2f;
+    }
+
+    .mini-kpi .lbl {
+      font-size: 11px;
+      font-weight: 800;
+      color: #0369a1;
+      text-transform: uppercase;
+    }
+
+    .mini-kpi.red-accent .lbl {
+      color: #be123c;
+    }
+
+    .mini-kpi .val {
+      font-size: 20px;
+      font-weight: 900;
+      color: #0c4a6e;
+      margin-top: 3px;
+    }
+
+    .mini-kpi.red-accent .val {
+      color: #e11d2f;
+    }
+
+    /* Tables */
     .table-section {
       margin-top: 18px;
       background: rgba(255, 255, 255, 0.98);
@@ -475,10 +619,14 @@
       overflow-x: auto;
     }
 
+    .table-scroll {
+      overflow-x: auto;
+    }
+
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 780px;
+      min-width: 680px;
       font-size: 13px;
     }
 
@@ -488,6 +636,10 @@
       padding: 10px 12px;
       text-align: left;
       font-weight: 700;
+    }
+
+    th.fpd-th {
+      background: #9f1239;
     }
 
     th.num, td.num { text-align: right; }
@@ -517,7 +669,7 @@
     .badge-progress { background: #009fe3; }
 
     .status-note {
-      margin-top: 8px;
+      margin-top: 10px;
       font-size: 12px;
       color: #0369a1;
       text-align: right;
@@ -558,99 +710,216 @@
 
       <div class="header-actions">
         <div class="date-box">🗓️ <span id="live-date">Memuat tanggal...</span></div>
-        <button class="sync-btn" id="btn-sync" type="button" onclick="syncFromGoogleSheets(true)">🔄 Sync Sekarang</button>
+        <button class="sync-btn" id="btn-sync" type="button" onclick="syncAllSheets(true)">🔄 Sync Semua Sheet</button>
       </div>
     </div>
 
-    <div class="main-grid">
-      <!-- Kiri: KPI Tim -->
-      <div class="kpi-col">
-        <div class="tagline">Climb Higher,<br /><span>Reach Your Target!</span></div>
+    <!-- Menu Navigasi 3 Tab -->
+    <div class="nav-tabs" role="tablist">
+      <button class="nav-btn active" id="tab-btn-dashboard" type="button" onclick="switchMenu('dashboard')">
+        📊 Sales Dashboard
+      </button>
+      <button class="nav-btn" id="tab-btn-apply" type="button" onclick="switchMenu('apply')">
+        💳 APPLY LIMIT
+      </button>
+      <button class="nav-btn fpd-tab" id="tab-btn-fpd" type="button" onclick="switchMenu('fpd')">
+        ⚠️ FPD
+      </button>
+    </div>
 
-        <div class="kpi-card">
-          <div class="kpi-icon">🎯</div>
-          <div>
-            <div class="kpi-label">Target Tim</div>
-            <div class="kpi-value val-blue" id="kpi-target">1.000.000.000</div>
+    <!-- ========================================================= -->
+    <!-- MENU 1: SALES DASHBOARD                                   -->
+    <!-- ========================================================= -->
+    <div id="view-dashboard" class="view-section active">
+      <div class="main-grid">
+        <!-- Kiri: KPI Tim -->
+        <div class="kpi-col">
+          <div class="tagline">Climb Higher,<br /><span>Reach Your Target!</span></div>
+
+          <div class="kpi-card">
+            <div class="kpi-icon">🎯</div>
+            <div>
+              <div class="kpi-label">Target Tim</div>
+              <div class="kpi-value val-blue" id="kpi-target">1.000.000.000</div>
+            </div>
           </div>
-        </div>
 
-        <div class="kpi-card">
-          <div class="kpi-icon">💰</div>
-          <div>
-            <div class="kpi-label">Actual Revenue Tim</div>
-            <div class="kpi-value val-green" id="kpi-actual">754.686.910</div>
+          <div class="kpi-card">
+            <div class="kpi-icon">💰</div>
+            <div>
+              <div class="kpi-label">Actual Revenue Tim</div>
+              <div class="kpi-value val-green" id="kpi-actual">754.686.910</div>
+            </div>
           </div>
-        </div>
 
-        <div class="kpi-card">
-          <div class="kpi-icon">❗</div>
-          <div>
-            <div class="kpi-label">GAP</div>
-            <div class="kpi-value val-red" id="kpi-gap">-245.313.090</div>
+          <div class="kpi-card">
+            <div class="kpi-icon">❗</div>
+            <div>
+              <div class="kpi-label">GAP</div>
+              <div class="kpi-value val-red" id="kpi-gap">-245.313.090</div>
+            </div>
           </div>
-        </div>
 
-        <div class="kpi-card">
-          <div class="kpi-icon">🏅</div>
-          <div style="width: 100%;">
-            <div class="kpi-label">Achievement Tim</div>
-            <div class="kpi-value val-blue" id="kpi-ach">75%</div>
-            <div class="progress-wrap">
-              <div class="progress-fill" id="kpi-bar" style="width: 75%;"></div>
+          <div class="kpi-card">
+            <div class="kpi-icon">🏅</div>
+            <div style="width: 100%;">
+              <div class="kpi-label">Achievement Tim</div>
+              <div class="kpi-value val-blue" id="kpi-ach">75%</div>
+              <div class="progress-wrap">
+                <div class="progress-fill" id="kpi-bar" style="width: 75%;"></div>
+              </div>
             </div>
           </div>
         </div>
+
+        <!-- Tengah: Menara Pendakian -->
+        <div class="tower-stage">
+          <div class="summit-banner">
+            <span class="crown">👑</span>
+            <div class="pct" id="top-rev-banner">TOP REVENUE</div>
+            <div class="sub">RACE TO THE SUMMIT</div>
+          </div>
+
+          <div class="tower-scene" id="tower-scene">
+            <div class="tower-body" id="tower-windows"></div>
+            <div id="climbers-layer"></div>
+          </div>
+
+          <div class="ground-base">
+            <div class="ground-title">🔥 Basecamp — Bersiap Menyusul ke Puncak</div>
+            <div class="waiting-row" id="waiting-layer"></div>
+          </div>
+        </div>
+
+        <!-- Kanan: Ranking Top Sales -->
+        <div class="ranking-card">
+          <div class="ranking-title">🏆 Ranking Top Sales (Revenue)</div>
+          <div class="rank-list" id="ranking-list"></div>
+        </div>
       </div>
 
-      <!-- Tengah: Menara Pendakian + Karakter & Tali + Tim Menunggu di Bawah -->
-      <div class="tower-stage">
-        <div class="summit-banner">
-          <span class="crown">👑</span>
-          <div class="pct" id="top-rev-banner">TOP REVENUE</div>
-          <div class="sub">RACE TO THE SUMMIT</div>
-        </div>
-
-        <div class="tower-scene" id="tower-scene">
-          <div class="tower-body" id="tower-windows"></div>
-          <div id="climbers-layer"></div>
-        </div>
-
-        <!-- Area Bawah Gedung untuk Sales yang Belum Masuk Top Pendaki -->
-        <div class="ground-base">
-          <div class="ground-title">🔥 Basecamp — Bersiap Menyusul ke Puncak</div>
-          <div class="waiting-row" id="waiting-layer"></div>
-        </div>
-      </div>
-
-      <!-- Kanan: Ranking Top Sales Berdasarkan Revenue -->
-      <div class="ranking-card">
-        <div class="ranking-title">🏆 Ranking Top Sales (Revenue)</div>
-        <div class="rank-list" id="ranking-list"></div>
+      <!-- Bawah: Tabel Detail Marketing -->
+      <div class="table-section">
+        <table>
+          <thead>
+            <tr>
+              <th class="center">No</th>
+              <th>Marketing</th>
+              <th class="num">Target</th>
+              <th class="num">Actual (Revenue)</th>
+              <th class="num">GAP</th>
+              <th class="center">Achievement</th>
+              <th class="center">Status</th>
+            </tr>
+          </thead>
+          <tbody id="sales-table-body"></tbody>
+        </table>
       </div>
     </div>
 
-    <!-- Bawah: Tabel Detail Marketing -->
-    <div class="table-section">
-      <table>
-        <thead>
-          <tr>
-            <th class="center">No</th>
-            <th>Marketing</th>
-            <th class="num">Target</th>
-            <th class="num">Actual (Revenue)</th>
-            <th class="num">GAP</th>
-            <th class="center">Achievement</th>
-            <th class="center">Status</th>
-          </tr>
-        </thead>
-        <tbody id="sales-table-body"></tbody>
-      </table>
-      <div class="status-note" id="data-source-note">Sumber data: Memuat dari Google Sheets...</div>
+    <!-- ========================================================= -->
+    <!-- MENU 2: APPLY LIMIT (GID: 969501631)                      -->
+    <!-- ========================================================= -->
+    <div id="view-apply" class="view-section">
+      <div class="sheet-panel">
+        <div class="sheet-header">
+          <div>
+            <h2>💳 Monitoring APPLY LIMIT</h2>
+            <p>Data real-time langsung dari tab <strong>APPLY LIMIT</strong> Google Sheets</p>
+          </div>
+          <a class="sheet-link-btn" href="https://docs.google.com/spreadsheets/d/16wUPirwl-UZfr-ao167vxDehFVEcaAyMOqZi4sKwXSk/edit?gid=969501631#gid=969501631" target="_blank" rel="noopener">
+            ↗ Buka Sheet APPLY LIMIT
+          </a>
+        </div>
+
+        <div class="summary-strip" id="apply-summary-strip">
+          <div class="mini-kpi">
+            <div class="lbl">Total Baris Data</div>
+            <div class="val" id="apply-total-rows">Memuat...</div>
+          </div>
+          <div class="mini-kpi">
+            <div class="lbl">Area / Tim</div>
+            <div class="val" id="apply-team-name">SEBULU + SMD KOTA</div>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead id="apply-thead">
+              <tr>
+                <th class="center">No</th>
+                <th>Marketing</th>
+              </tr>
+            </thead>
+            <tbody id="apply-tbody">
+              <tr><td colspan="2" class="center">Memuat data APPLY LIMIT dari Google Sheets...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
+
+    <!-- ========================================================= -->
+    <!-- MENU 3: FPD (GID: 1807930584)                              -->
+    <!-- ========================================================= -->
+    <div id="view-fpd" class="view-section">
+      <div class="sheet-panel">
+        <div class="sheet-header">
+          <div>
+            <h2>⚠️ Monitoring Sisa Beban FPD CRO</h2>
+            <p>Data real-time langsung dari tab <strong>FPD</strong> Google Sheets</p>
+          </div>
+          <a class="sheet-link-btn" style="background:#e11d2f; border-color:#9f1239;" href="https://docs.google.com/spreadsheets/d/16wUPirwl-UZfr-ao167vxDehFVEcaAyMOqZi4sKwXSk/edit?gid=1807930584#gid=1807930584" target="_blank" rel="noopener">
+            ↗ Buka Sheet FPD
+          </a>
+        </div>
+
+        <div class="summary-strip" id="fpd-summary-strip">
+          <div class="mini-kpi red-accent">
+            <div class="lbl">Total Count of LOAN (FPD)</div>
+            <div class="val" id="fpd-total-loan">-</div>
+          </div>
+          <div class="mini-kpi">
+            <div class="lbl">Jumlah CRO Terdata</div>
+            <div class="val" id="fpd-total-cro">-</div>
+          </div>
+          <div class="mini-kpi red-accent">
+            <div class="lbl">Beban FPD Tertinggi</div>
+            <div class="val" id="fpd-top-cro">-</div>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table>
+            <thead id="fpd-thead">
+              <tr>
+                <th class="center fpd-th">No</th>
+                <th class="fpd-th">Row Labels (CRO)</th>
+                <th class="num fpd-th">Count of LOAN</th>
+                <th class="center fpd-th">%</th>
+                <th class="center fpd-th">Target Minimal / Sisa</th>
+              </tr>
+            </thead>
+            <tbody id="fpd-tbody">
+              <tr><td colspan="5" class="center">Memuat data FPD dari Google Sheets...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="status-note" id="data-source-note">Sumber data: Memuat dari Google Sheets...</div>
   </div>
 
   <script>
+    function switchMenu(tabName) {
+      document.querySelectorAll(".view-section").forEach(el => el.classList.remove("active"));
+      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+
+      document.getElementById("view-" + tabName).classList.add("active");
+      document.getElementById("tab-btn-" + tabName).classList.add("active");
+    }
+
     function renderLiveDate() {
       const now = new Date();
       const formatted = now.toLocaleDateString("id-ID", {
@@ -937,7 +1206,7 @@
       return Math.round(parseFloat(cleaned)) || 0;
     }
 
-    function applyRows(rows, sourceLabel) {
+    function applyDashboardRows(rows) {
       const parsedSales = [];
       let seqNo = 1;
 
@@ -1002,48 +1271,194 @@
 
       if (parsedSales.length > 0) {
         currentSales = parsedSales;
-        const timeStr = new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
-        document.getElementById("data-source-note").textContent =
-          `Sumber data: ${sourceLabel} • Terakhir sinkron: ${timeStr} (Auto-sync tiap 30 detik)`;
         renderDashboard();
         return true;
       }
       return false;
     }
 
-    const SHEET_ID = "16wUPirwl-UZfr-ao167vxDehFVEcaAyMOqZi4sKwXSk";
-    const SHEET_GID = "111500474";
-    const GOOGLE_SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${SHEET_GID}`;
+    function trimEmptyTrailingCols(rows) {
+      let maxCol = 0;
+      rows.forEach(r => {
+        for (let c = r.length - 1; c >= 0; c--) {
+          if (String(r[c] || "").trim() !== "") {
+            if (c + 1 > maxCol) maxCol = c + 1;
+            break;
+          }
+        }
+      });
+      return rows
+        .map(r => r.slice(0, maxCol))
+        .filter(r => r.some(cell => String(cell || "").trim() !== ""));
+    }
 
-    function fetchViaGVizJSONP() {
+    function renderApplyLimitRows(rawRows) {
+      const rows = trimEmptyTrailingCols(rawRows);
+      if (!rows.length) return false;
+
+      let headerRowIndex = rows.findIndex(r =>
+        r.some(c => String(c || "").toUpperCase().includes("MARKETING"))
+      );
+      if (headerRowIndex === -1) headerRowIndex = 0;
+
+      const headers = rows[headerRowIndex];
+      const thead = document.getElementById("apply-thead");
+      const tbody = document.getElementById("apply-tbody");
+
+      thead.innerHTML = `<tr><th class="center">No</th>${headers
+        .map((h, idx) => `<th class="${idx > 0 ? "center" : ""}">${h || "Kolom " + (idx + 1)}</th>`)
+        .join("")}</tr>`;
+
+      tbody.innerHTML = "";
+      let count = 0;
+      for (let i = headerRowIndex + 1; i < rows.length; i++) {
+        const r = rows[i];
+        const firstVal = String(r[0] || "").trim();
+        if (!firstVal || firstVal.toUpperCase() === "MARKETING") continue;
+
+        if (firstVal.toUpperCase().includes("SEBULU")) {
+          document.getElementById("apply-team-name").textContent = firstVal;
+        }
+
+        count++;
+        const tr = document.createElement("tr");
+        const isTeamRow = firstVal.toUpperCase().includes("SEBULU");
+        tr.style.background = isTeamRow ? "#e0f2fe" : "";
+        tr.style.fontWeight = isTeamRow ? "800" : "600";
+
+        let cellsHtml = `<td class="center">${isTeamRow ? "★" : count}</td>`;
+        for (let c = 0; c < headers.length; c++) {
+          const val = r[c] !== undefined && r[c] !== "" ? r[c] : "-";
+          cellsHtml += `<td class="${c > 0 ? "center" : ""}">${val}</td>`;
+        }
+        tr.innerHTML = cellsHtml;
+        tbody.appendChild(tr);
+      }
+
+      document.getElementById("apply-total-rows").textContent = count + " Baris";
+      return count > 0;
+    }
+
+    function renderFPDRows(rawRows) {
+      const rows = trimEmptyTrailingCols(rawRows);
+      if (!rows.length) return false;
+
+      let headerIdx = rows.findIndex(r =>
+        r.some(c => {
+          const up = String(c || "").toUpperCase();
+          return up.includes("ROW LABELS") || up.includes("COUNT OF LOAN") || up === "CRO";
+        })
+      );
+      if (headerIdx === -1) headerIdx = 0;
+
+      const headers = rows[headerIdx];
+      const thead = document.getElementById("fpd-thead");
+      const tbody = document.getElementById("fpd-tbody");
+
+      thead.innerHTML = `<tr><th class="center fpd-th">No</th>${headers
+        .map((h, idx) => `<th class="fpd-th ${idx > 0 ? "center" : ""}">${h || "Kolom " + (idx + 1)}</th>`)
+        .join("")}</tr>`;
+
+      tbody.innerHTML = "";
+      let rowNum = 0;
+      let totalLoan = 0;
+      let highestLoan = -1;
+      let highestCRO = "-";
+
+      for (let i = headerIdx + 1; i < rows.length; i++) {
+        const r = rows[i];
+        const label = String(r[0] || "").trim();
+        if (!label) continue;
+
+        const isGrandTotal = label.toUpperCase().includes("GRAND TOTAL") || label.toUpperCase() === "TOTAL";
+        if (!isGrandTotal) rowNum++;
+
+        const loanVal = cleanNumber(r[1]);
+        if (!isGrandTotal && loanVal > 0) {
+          totalLoan += loanVal;
+          if (loanVal > highestLoan) {
+            highestLoan = loanVal;
+            highestCRO = `${label} (${loanVal})`;
+          }
+        }
+
+        const tr = document.createElement("tr");
+        if (isGrandTotal) {
+          tr.style.background = "#ffe4e6";
+          tr.style.fontWeight = "900";
+        }
+
+        let cellsHtml = `<td class="center">${isGrandTotal ? "Σ" : rowNum}</td>`;
+        for (let c = 0; c < headers.length; c++) {
+          const val = r[c] !== undefined && r[c] !== "" ? String(r[c]) : "-";
+          let cls = c > 0 ? "center" : "";
+          if (val.startsWith("-")) cls += " neg";
+          else if (!isNaN(Number(val)) && Number(val) > 0 && c >= 3) cls += " pos";
+          cellsHtml += `<td class="${cls}">${val}</td>`;
+        }
+        tr.innerHTML = cellsHtml;
+        tbody.appendChild(tr);
+      }
+
+      document.getElementById("fpd-total-loan").textContent = formatID(totalLoan);
+      document.getElementById("fpd-total-cro").textContent = rowNum + " CRO";
+      document.getElementById("fpd-top-cro").textContent = highestCRO;
+      return rowNum > 0;
+    }
+
+    const SHEET_ID = "16wUPirwl-UZfr-ao167vxDehFVEcaAyMOqZi4sKwXSk";
+    const GIDS = {
+      dashboard: "111500474",
+      apply: "969501631",
+      fpd: "1807930584"
+    };
+
+    function fetchSheetViaJSONP(gid) {
       return new Promise((resolve, reject) => {
-        const oldScript = document.getElementById("gviz-jsonp-script");
+        const scriptId = `gviz-script-${gid}`;
+        const oldScript = document.getElementById(scriptId);
         if (oldScript) oldScript.remove();
 
-        window.google = window.google || {};
-        window.google.visualization = window.google.visualization || {};
-        window.google.visualization.Query = {
-          setResponse: function (resp) {
-            if (!resp || resp.status === "error" || !resp.table) {
-              reject(new Error("GViz gagal"));
-              return;
-            }
-            const rows = resp.table.rows.map(r =>
-              (r.c || []).map(cell => (cell && cell.v !== null && cell.v !== undefined ? cell.v : ""))
-            );
-            resolve(rows);
+        const cbName = `gvizCb_${gid}_${Date.now()}`;
+        window[cbName] = function (resp) {
+          delete window[cbName];
+          if (!resp || resp.status === "error" || !resp.table) {
+            reject(new Error("GViz gagal untuk gid " + gid));
+            return;
           }
+          const rows = resp.table.rows.map(r =>
+            (r.c || []).map(cell => {
+              if (!cell) return "";
+              return cell.f !== undefined && cell.f !== null ? cell.f : (cell.v !== null && cell.v !== undefined ? cell.v : "");
+            })
+          );
+          resolve(rows);
         };
 
         const script = document.createElement("script");
-        script.id = "gviz-jsonp-script";
-        script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${SHEET_GID}&tqx=out:json&t=${Date.now()}`;
-        script.onerror = () => reject(new Error("Gagal memuat script Google Sheets"));
+        script.id = scriptId;
+        script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${gid}&tqx=out:json;responseHandler:${cbName}&t=${Date.now()}`;
+        script.onerror = () => {
+          delete window[cbName];
+          reject(new Error("Gagal memuat script Google Sheets"));
+        };
         document.body.appendChild(script);
       });
     }
 
-    async function syncFromGoogleSheets(isManual = false) {
+    async function fetchSheetRows(gid) {
+      const csvUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${gid}&t=${Date.now()}`;
+      try {
+        const res = await fetch(csvUrl, { cache: "no-store" });
+        if (!res.ok) throw new Error("CSV gagal");
+        const text = await res.text();
+        return text.split(/\r?\n/).map(parseCSVLine);
+      } catch (e) {
+        return await fetchSheetViaJSONP(gid);
+      }
+    }
+
+    async function syncAllSheets(isManual = false) {
       const btn = document.getElementById("btn-sync");
       if (isManual && btn) {
         btn.textContent = "⏳ Menyinkronkan...";
@@ -1051,31 +1466,38 @@
       }
 
       try {
-        const res = await fetch(`${GOOGLE_SHEET_CSV_URL}&t=${Date.now()}`, { cache: "no-store" });
-        if (!res.ok) throw new Error("CSV gagal");
-        const text = await res.text();
-        const rows = text.split(/\r?\n/).map(parseCSVLine);
-        if (!applyRows(rows, "Google Sheets (Live)")) throw new Error("Data CSV kosong");
-      } catch (errCsv) {
-        try {
-          const gvizRows = await fetchViaGVizJSONP();
-          if (!applyRows(gvizRows, "Google Sheets (Live)")) throw new Error("Data GViz kosong");
-        } catch (errGviz) {
-          document.getElementById("data-source-note").textContent =
-            "Sumber data: Data lokal (pastikan Google Sheets diset 'Anyone with the link can view')";
-          renderDashboard();
-        }
+        const [dashRows, applyRows, fpdRows] = await Promise.all([
+          fetchSheetRows(GIDS.dashboard),
+          fetchSheetRows(GIDS.apply),
+          fetchSheetRows(GIDS.fpd)
+        ]);
+
+        applyDashboardRows(dashRows);
+        renderApplyLimitRows(applyRows);
+        renderFPDRows(fpdRows);
+
+        const timeStr = new Date().toLocaleTimeString("id-ID", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+        document.getElementById("data-source-note").textContent =
+          `Sumber data: Google Sheets (DASHBOARD, APPLY LIMIT & FPD) • Terakhir sinkron: ${timeStr} (Auto-sync tiap 30 detik)`;
+      } catch (err) {
+        document.getElementById("data-source-note").textContent =
+          "Sumber data: Sebagian data menggunakan cadangan lokal (pastikan Google Sheets diset 'Anyone with the link can view')";
+        renderDashboard();
       } finally {
         if (isManual && btn) {
-          btn.textContent = "🔄 Sync Sekarang";
+          btn.textContent = "🔄 Sync Semua Sheet";
           btn.disabled = false;
         }
       }
     }
 
     renderDashboard();
-    syncFromGoogleSheets(false);
-    setInterval(() => syncFromGoogleSheets(false), 30000);
+    syncAllSheets(false);
+    setInterval(() => syncAllSheets(false), 30000);
   </script>
 </body>
 </html>
