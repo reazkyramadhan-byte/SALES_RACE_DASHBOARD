@@ -1,1 +1,580 @@
-<!doctype html><html lang="id"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><title>Sales Climbing Challenge</title></head><body><div id="root"></div><script type="module" src="/src/main.jsx"></script></body></html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales Performance Dashboard — Sebulu + SMD Kota</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(180deg, #1d78d8 0%, #58b4ff 52%, #b9e4ff 100%);
+      color: #0f294a;
+      padding: 18px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(12, 46, 92, 0.88);
+      border: 2px solid #7ad0ff;
+      border-radius: 16px;
+      padding: 10px 18px;
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(8, 35, 72, 0.25);
+    }
+
+    .brand-icon {
+      font-size: 28px;
+    }
+
+    .brand-title {
+      font-size: 22px;
+      font-weight: 800;
+      font-style: italic;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-title span {
+      color: #ffd43b;
+    }
+
+    .brand-sub {
+      font-size: 13px;
+      color: #cbeaff;
+      font-weight: 600;
+    }
+
+    .period-box {
+      background: rgba(12, 46, 92, 0.9);
+      color: #fff;
+      border: 2px solid #7ad0ff;
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 6px 16px rgba(8, 35, 72, 0.2);
+    }
+
+    /* Main Grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 270px 1fr 340px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    /* Left KPI Column */
+    .kpi-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .tagline {
+      color: #fff;
+      font-weight: 900;
+      font-style: italic;
+      font-size: 24px;
+      line-height: 1.15;
+      text-shadow: 0 3px 10px rgba(10, 40, 80, 0.45);
+      margin-bottom: 4px;
+    }
+
+    .tagline span {
+      color: #ffe066;
+    }
+
+    .kpi-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid #ffffff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 8px 18px rgba(12, 48, 96, 0.16);
+    }
+
+    .kpi-icon {
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #486581;
+      text-transform: uppercase;
+    }
+
+    .kpi-value {
+      font-size: 21px;
+      font-weight: 900;
+      margin-top: 2px;
+    }
+
+    .val-blue { color: #0b5ed7; }
+    .val-green { color: #15803d; }
+    .val-red { color: #dc2626; }
+
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #22c55e, #16a34a);
+      border-radius: 999px;
+    }
+
+    /* Center Tower Stage */
+    .tower-stage {
+      background: linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.12) 100%);
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      border-radius: 22px;
+      padding: 18px 14px 20px;
+      box-shadow: 0 12px 28px rgba(11, 45, 92, 0.2);
+      position: relative;
+    }
+
+    .summit-banner {
+      width: fit-content;
+      margin: 0 auto 10px;
+      background: linear-gradient(180deg, #ff6b6b, #d92626);
+      color: #fff;
+      border: 3px solid #ffd43b;
+      border-radius: 16px;
+      padding: 8px 22px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+    }
+
+    .summit-banner .crown {
+      font-size: 20px;
+      display: block;
+      margin-bottom: -2px;
+    }
+
+    .summit-banner .pct {
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .summit-banner .sub {
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      font-weight: 800;
+    }
+
+    .tower-body {
+      position: relative;
+      width: 240px;
+      height: 410px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
+      border: 3px solid #dbeafe;
+      border-radius: 14px 14px 6px 6px;
+      box-shadow: 0 14px 26px rgba(15, 23, 42, 0.28);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      gap: 5px;
+      padding: 10px;
+    }
+
+    .window-pane {
+      background: rgba(186, 230, 253, 0.65);
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .climber-tag {
+      position: absolute;
+      padding: 6px 10px;
+      border-radius: 12px;
+      color: #fff;
+      font-weight: 800;
+      font-size: 12px;
+      line-height: 1.25;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+      border: 2px solid #fff;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    .climber-tag small {
+      display: block;
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .tag-top-right { top: 8%; right: -65px; background: #d97706; }
+    .tag-mid-left   { top: 24%; left: -75px; background: #1d4ed8; }
+    .tag-mid-right  { top: 42%; right: -65px; background: #2563eb; }
+    .tag-low-left   { top: 56%; left: -70px; background: #7e22ce; }
+    .tag-low-right  { top: 68%; right: -65px; background: #15803d; }
+
+    /* Right Ranking Card */
+    .ranking-card {
+      background: rgba(13, 48, 96, 0.9);
+      border: 2px solid #7ad0ff;
+      border-radius: 20px;
+      padding: 14px;
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(8, 35, 72, 0.24);
+    }
+
+    .ranking-title {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 800;
+      font-style: italic;
+      color: #ffe066;
+      margin-bottom: 12px;
+    }
+
+    .rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 445px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .rank-item {
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 8px 10px;
+    }
+
+    .rank-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .rank-name {
+      flex: 1;
+      text-transform: uppercase;
+    }
+
+    .rank-pct {
+      font-size: 14px;
+      font-weight: 900;
+      color: #ffe066;
+    }
+
+    .mini-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 5px;
+    }
+
+    .mini-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #38bdf8, #facc15);
+      border-radius: 999px;
+    }
+
+    /* Bottom Table */
+    .table-section {
+      margin-top: 18px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid #ffffff;
+      border-radius: 18px;
+      padding: 14px;
+      box-shadow: 0 10px 24px rgba(12, 48, 96, 0.18);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      font-size: 13px;
+    }
+
+    th {
+      background: #0f3566;
+      color: #fff;
+      padding: 10px 12px;
+      text-align: left;
+      font-weight: 700;
+    }
+
+    th.num, td.num {
+      text-align: right;
+    }
+
+    th.center, td.center {
+      text-align: center;
+    }
+
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      font-weight: 600;
+    }
+
+    tr:hover td {
+      background: #f0f9ff;
+    }
+
+    .pos { color: #15803d; font-weight: 800; }
+    .neg { color: #dc2626; font-weight: 800; }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .badge-champion { background: #d97706; }
+    .badge-achieved { background: #16a34a; }
+    .badge-progress { background: #2563eb; }
+
+    @media (max-width: 1080px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .tower-body {
+        width: 210px;
+        height: 360px;
+      }
+      .climber-tag {
+        position: static;
+        display: inline-block;
+        margin: 4px;
+      }
+      .tower-stage {
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand-box">
+        <div class="brand-icon">🏆</div>
+        <div>
+          <div class="brand-title">Sales Performance <span>Dashboard</span></div>
+          <div class="brand-sub">Sebulu + SMD Kota • PT. Finansia Multi Finance</div>
+        </div>
+      </div>
+      <div class="period-box">📅 Periode: Bulanan (2026)</div>
+    </div>
+
+    <div class="main-grid">
+      <!-- Kiri: KPI Tim -->
+      <div class="kpi-col">
+        <div class="tagline">Climb Higher,<br /><span>Reach Your Target!</span></div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">🎯</div>
+          <div>
+            <div class="kpi-label">Target Tim</div>
+            <div class="kpi-value val-blue" id="kpi-target">1.000.000.000</div>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">📈</div>
+          <div>
+            <div class="kpi-label">Actual Tim</div>
+            <div class="kpi-value val-green" id="kpi-actual">644.505.191</div>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">❗</div>
+          <div>
+            <div class="kpi-label">GAP</div>
+            <div class="kpi-value val-red" id="kpi-gap">-355.494.809</div>
+          </div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="kpi-icon">🏅</div>
+          <div style="width: 100%;">
+            <div class="kpi-label">Achievement Tim</div>
+            <div class="kpi-value val-green" id="kpi-ach">64%</div>
+            <div class="progress-wrap">
+              <div class="progress-fill" id="kpi-bar" style="width: 64%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tengah: Menara Pendakian -->
+      <div class="tower-stage">
+        <div class="summit-banner">
+          <span class="crown">👑</span>
+          <div class="pct">100%</div>
+          <div class="sub">TARGET</div>
+        </div>
+
+        <div class="tower-body" id="tower-windows">
+          <div class="climber-tag tag-top-right">AFRILYA TASYA <small>299%</small></div>
+          <div class="climber-tag tag-mid-left">YENDINA GIRSANG <small>38%</small></div>
+          <div class="climber-tag tag-mid-right">LISA APRILIA <small>77%</small></div>
+          <div class="climber-tag tag-low-left">KARTIKA <small>215%</small></div>
+          <div class="climber-tag tag-low-right">PUTRI AMELLIA <small>69%</small></div>
+        </div>
+      </div>
+
+      <!-- Kanan: Ranking Top Sales -->
+      <div class="ranking-card">
+        <div class="ranking-title">🏆 Ranking Top Sales</div>
+        <div class="rank-list" id="ranking-list"></div>
+      </div>
+    </div>
+
+    <!-- Bawah: Tabel Detail Marketing -->
+    <div class="table-section">
+      <table>
+        <thead>
+          <tr>
+            <th class="center">No</th>
+            <th>Marketing</th>
+            <th class="num">Target</th>
+            <th class="num">Actual</th>
+            <th class="num">GAP</th>
+            <th class="center">Achievement</th>
+            <th class="center">Status</th>
+          </tr>
+        </thead>
+        <tbody id="sales-table-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const TEAM_SUMMARY = {
+      target: 1000000000,
+      actual: 644505191,
+      gap: -355494809,
+      achievement: 64
+    };
+
+    const SALES_DATA = [
+      { no: 1,  name: "DIAN NURANI PUTRI ANDIKA", target: 100000000, actual: 101968979, gap: 1968979,    ach: 102 },
+      { no: 2,  name: "AFRILYA TASYA",            target: 30000000,  actual: 89818281,  gap: 59818281,   ach: 299 },
+      { no: 3,  name: "YULI MAHARANI",            target: 125000000, actual: 87785341,  gap: -37214659,  ach: 70 },
+      { no: 4,  name: "KARTIKA",                  target: 30000000,  actual: 64382963,  gap: 34382963,   ach: 215 },
+      { no: 5,  name: "PUTRI AMELLIA",            target: 75000000,  actual: 51715279,  gap: -23284721,  ach: 69 },
+      { no: 6,  name: "ROSADI",                   target: 150000000, actual: 51606688,  gap: -98393312,  ach: 34 },
+      { no: 7,  name: "LILIK KUMALA DEWI",        target: 150000000, actual: 50761167,  gap: -99238833,  ach: 34 },
+      { no: 8,  name: "LISA APRILIA",             target: 50000000,  actual: 38560020,  gap: -11439980,  ach: 77 },
+      { no: 9,  name: "YENDINA GIRSANG",          target: 100000000, actual: 38114485,  gap: -61885515,  ach: 38 },
+      { no: 10, name: "MUHAMMAD ADI PRATAMA",     target: 30000000,  actual: 22000138,  gap: -7999862,   ach: 73 },
+      { no: 11, name: "JENSI NORIN KARAPA",       target: 30000000,  actual: 18313787,  gap: -11686213,  ach: 61 },
+      { no: 12, name: "DAYANG APRILLITA",         target: 50000000,  actual: 18000000,  gap: -32000000,  ach: 36 },
+      { no: 13, name: "YULYA ISMAWATI",           target: 30000000,  actual: 11478062,  gap: -18521938,  ach: 38 }
+    ];
+
+    function formatID(num) {
+      return Number(num).toLocaleString("id-ID");
+    }
+
+    function getStatusBadge(ach) {
+      if (ach >= 200) return '<span class="badge badge-champion">👑 Champion</span>';
+      if (ach >= 100) return '<span class="badge badge-achieved">Achieved</span>';
+      return '<span class="badge badge-progress">On Progress</span>';
+    }
+
+    // Isi jendela gedung
+    const towerEl = document.getElementById("tower-windows");
+    for (let i = 0; i < 32; i++) {
+      const pane = document.createElement("div");
+      pane.className = "window-pane";
+      towerEl.appendChild(pane);
+    }
+
+    // Isi KPI Tim
+    document.getElementById("kpi-target").textContent = formatID(TEAM_SUMMARY.target);
+    document.getElementById("kpi-actual").textContent = formatID(TEAM_SUMMARY.actual);
+    document.getElementById("kpi-gap").textContent = formatID(TEAM_SUMMARY.gap);
+    document.getElementById("kpi-ach").textContent = TEAM_SUMMARY.achievement + "%";
+    document.getElementById("kpi-bar").style.width = Math.min(TEAM_SUMMARY.achievement, 100) + "%";
+
+    // Urutkan berdasarkan achievement tertinggi untuk panel Ranking
+    const sortedByAch = [...SALES_DATA].sort((a, b) => b.ach - a.ach);
+    const rankListEl = document.getElementById("ranking-list");
+    const maxAch = Math.max(...sortedByAch.map(d => d.ach), 100);
+
+    sortedByAch.forEach((item, idx) => {
+      const widthPct = Math.min(Math.round((item.ach / maxAch) * 100), 100);
+      const medal = idx === 0 ? "🥇 " : idx === 1 ? "🥈 " : idx === 2 ? "🥉 " : `${idx + 1}. `;
+      const div = document.createElement("div");
+      div.className = "rank-item";
+      div.innerHTML = `
+        <div class="rank-top">
+          <span class="rank-name">${medal}${item.name}</span>
+          <span class="rank-pct">${item.ach}%</span>
+        </div>
+        <div class="mini-bar">
+          <div class="mini-fill" style="width: ${widthPct}%;"></div>
+        </div>
+      `;
+      rankListEl.appendChild(div);
+    });
+
+    // Isi tabel detail (urutan sesuai ranking revenue di CSV)
+    const tbodyEl = document.getElementById("sales-table-body");
+    SALES_DATA.forEach(item => {
+      const gapClass = item.gap >= 0 ? "pos" : "neg";
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td class="center">${item.no}</td>
+        <td>${item.name}</td>
+        <td class="num">${formatID(item.target)}</td>
+        <td class="num ${gapClass}">${formatID(item.actual)}</td>
+        <td class="num ${gapClass}">${formatID(item.gap)}</td>
+        <td class="center">${item.ach}%</td>
+        <td class="center">${getStatusBadge(item.ach)}</td>
+      `;
+      tbodyEl.appendChild(tr);
+    });
+  </script>
+</body>
+</html>
