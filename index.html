@@ -14,14 +14,14 @@
 
     body {
       min-height: 100vh;
-      background: linear-gradient(180deg, #1d78d8 0%, #58b4ff 52%, #b9e4ff 100%);
+      background: linear-gradient(180deg, #1464c2 0%, #48a9ff 52%, #bfe6ff 100%);
       color: #0f294a;
       padding: 18px;
       overflow-x: hidden;
     }
 
     .container {
-      max-width: 1380px;
+      max-width: 1400px;
       margin: 0 auto;
     }
 
@@ -39,7 +39,7 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      background: rgba(12, 46, 92, 0.88);
+      background: rgba(12, 46, 92, 0.9);
       border: 2px solid #7ad0ff;
       border-radius: 16px;
       padding: 10px 18px;
@@ -47,25 +47,21 @@
       box-shadow: 0 8px 20px rgba(8, 35, 72, 0.25);
     }
 
-    .brand-icon {
-      font-size: 28px;
-    }
-
+    .brand-icon { font-size: 28px; }
     .brand-title {
       font-size: 22px;
       font-weight: 800;
       font-style: italic;
       letter-spacing: 0.4px;
     }
+    .brand-title span { color: #ffd43b; }
+    .brand-sub { font-size: 13px; color: #cbeaff; font-weight: 600; }
 
-    .brand-title span {
-      color: #ffd43b;
-    }
-
-    .brand-sub {
-      font-size: 13px;
-      color: #cbeaff;
-      font-weight: 600;
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
     }
 
     .period-box {
@@ -76,8 +72,22 @@
       padding: 10px 16px;
       font-weight: 700;
       font-size: 14px;
-      box-shadow: 0 6px 16px rgba(8, 35, 72, 0.2);
     }
+
+    .upload-btn {
+      background: linear-gradient(180deg, #facc15, #eab308);
+      color: #1e293b;
+      border: 2px solid #fff;
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+      transition: transform 0.15s ease;
+    }
+
+    .upload-btn:hover { transform: translateY(-1px); }
 
     /* Main Grid */
     .main-grid {
@@ -104,12 +114,10 @@
       margin-bottom: 4px;
     }
 
-    .tagline span {
-      color: #ffe066;
-    }
+    .tagline span { color: #ffe066; }
 
     .kpi-card {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.95);
       border: 2px solid #ffffff;
       border-radius: 16px;
       padding: 14px 16px;
@@ -119,18 +127,13 @@
       box-shadow: 0 8px 18px rgba(12, 48, 96, 0.16);
     }
 
-    .kpi-icon {
-      font-size: 28px;
-      flex-shrink: 0;
-    }
-
+    .kpi-icon { font-size: 28px; flex-shrink: 0; }
     .kpi-label {
       font-size: 12px;
       font-weight: 700;
       color: #486581;
       text-transform: uppercase;
     }
-
     .kpi-value {
       font-size: 21px;
       font-weight: 900;
@@ -154,16 +157,18 @@
       height: 100%;
       background: linear-gradient(90deg, #22c55e, #16a34a);
       border-radius: 999px;
+      transition: width 0.4s ease;
     }
 
     /* Center Tower Stage */
     .tower-stage {
-      background: linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.12) 100%);
-      border: 2px solid rgba(255, 255, 255, 0.65);
+      background: linear-gradient(180deg, rgba(255,255,255,0.28) 0%, rgba(255,255,255,0.14) 100%);
+      border: 2px solid rgba(255, 255, 255, 0.7);
       border-radius: 22px;
-      padding: 18px 14px 20px;
+      padding: 16px 14px 22px;
       box-shadow: 0 12px 28px rgba(11, 45, 92, 0.2);
       position: relative;
+      overflow: hidden;
     }
 
     .summit-banner {
@@ -173,33 +178,31 @@
       color: #fff;
       border: 3px solid #ffd43b;
       border-radius: 16px;
-      padding: 8px 22px;
+      padding: 6px 22px;
       text-align: center;
       box-shadow: 0 6px 16px rgba(0,0,0,0.22);
+      position: relative;
+      z-index: 5;
     }
 
-    .summit-banner .crown {
-      font-size: 20px;
-      display: block;
-      margin-bottom: -2px;
-    }
+    .summit-banner .crown { font-size: 18px; display: block; margin-bottom: -2px; }
+    .summit-banner .pct { font-size: 21px; font-weight: 900; }
+    .summit-banner .sub { font-size: 11px; letter-spacing: 1.5px; font-weight: 800; }
 
-    .summit-banner .pct {
-      font-size: 22px;
-      font-weight: 900;
-    }
-
-    .summit-banner .sub {
-      font-size: 11px;
-      letter-spacing: 1.5px;
-      font-weight: 800;
+    .tower-scene {
+      position: relative;
+      width: 100%;
+      max-width: 620px;
+      height: 440px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
     }
 
     .tower-body {
       position: relative;
-      width: 240px;
-      height: 410px;
-      margin: 0 auto;
+      width: 230px;
+      height: 430px;
       background: linear-gradient(180deg, #3b82f6 0%, #1d4ed8 100%);
       border: 3px solid #dbeafe;
       border-radius: 14px 14px 6px 6px;
@@ -209,6 +212,7 @@
       grid-template-rows: repeat(8, 1fr);
       gap: 5px;
       padding: 10px;
+      z-index: 2;
     }
 
     .window-pane {
@@ -217,35 +221,83 @@
       border: 1px solid rgba(255, 255, 255, 0.45);
     }
 
-    .climber-tag {
+    /* Tali & Karakter Pendaki */
+    .climber-node {
       position: absolute;
-      padding: 6px 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 4;
+      transition: top 0.5s ease;
+    }
+
+    .climber-node.left-side {
+      right: calc(50% + 92px);
+      flex-direction: row;
+    }
+
+    .climber-node.right-side {
+      left: calc(50% + 92px);
+      flex-direction: row-reverse;
+    }
+
+    .climber-avatar {
+      position: relative;
+      width: 54px;
+      height: 62px;
+      flex-shrink: 0;
+      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+      animation: climbBob 2.4s ease-in-out infinite;
+    }
+
+    .climber-node.right-side .climber-avatar svg {
+      transform: scaleX(-1);
+    }
+
+    /* Garis Tali dari Puncak ke Pendaki */
+    .rope-line {
+      position: absolute;
+      top: 4px;
+      width: 3px;
+      background: repeating-linear-gradient(
+        180deg,
+        #fde047 0px,
+        #fde047 6px,
+        #b45309 6px,
+        #b45309 10px
+      );
+      border-radius: 2px;
+      z-index: 3;
+      box-shadow: 0 0 4px rgba(0,0,0,0.25);
+    }
+
+    .climber-badge {
+      padding: 6px 11px;
       border-radius: 12px;
       color: #fff;
       font-weight: 800;
-      font-size: 12px;
+      font-size: 11px;
       line-height: 1.25;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.26);
       border: 2px solid #fff;
       white-space: nowrap;
-      z-index: 2;
+      text-align: center;
     }
 
-    .climber-tag small {
+    .climber-badge small {
       display: block;
       font-size: 14px;
       font-weight: 900;
     }
 
-    .tag-top-right { top: 8%; right: -65px; background: #d97706; }
-    .tag-mid-left   { top: 24%; left: -75px; background: #1d4ed8; }
-    .tag-mid-right  { top: 42%; right: -65px; background: #2563eb; }
-    .tag-low-left   { top: 56%; left: -70px; background: #7e22ce; }
-    .tag-low-right  { top: 68%; right: -65px; background: #15803d; }
+    @keyframes climbBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
 
     /* Right Ranking Card */
     .ranking-card {
-      background: rgba(13, 48, 96, 0.9);
+      background: rgba(13, 48, 96, 0.92);
       border: 2px solid #7ad0ff;
       border-radius: 20px;
       padding: 14px;
@@ -266,7 +318,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 445px;
+      max-height: 465px;
       overflow-y: auto;
       padding-right: 4px;
     }
@@ -286,16 +338,8 @@
       font-weight: 700;
     }
 
-    .rank-name {
-      flex: 1;
-      text-transform: uppercase;
-    }
-
-    .rank-pct {
-      font-size: 14px;
-      font-weight: 900;
-      color: #ffe066;
-    }
+    .rank-name { flex: 1; text-transform: uppercase; }
+    .rank-pct { font-size: 14px; font-weight: 900; color: #ffe066; }
 
     .mini-bar {
       width: 100%;
@@ -338,13 +382,8 @@
       font-weight: 700;
     }
 
-    th.num, td.num {
-      text-align: right;
-    }
-
-    th.center, td.center {
-      text-align: center;
-    }
+    th.num, td.num { text-align: right; }
+    th.center, td.center { text-align: center; }
 
     td {
       padding: 9px 12px;
@@ -352,10 +391,7 @@
       font-weight: 600;
     }
 
-    tr:hover td {
-      background: #f0f9ff;
-    }
-
+    tr:hover td { background: #f0f9ff; }
     .pos { color: #15803d; font-weight: 800; }
     .neg { color: #dc2626; font-weight: 800; }
 
@@ -372,22 +408,19 @@
     .badge-achieved { background: #16a34a; }
     .badge-progress { background: #2563eb; }
 
-    @media (max-width: 1080px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
-      .tower-body {
-        width: 210px;
-        height: 360px;
-      }
-      .climber-tag {
-        position: static;
-        display: inline-block;
-        margin: 4px;
-      }
-      .tower-stage {
-        text-align: center;
-      }
+    .status-note {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #334155;
+      text-align: right;
+      font-weight: 600;
+    }
+
+    @media (max-width: 1120px) {
+      .main-grid { grid-template-columns: 1fr; }
+      .tower-scene { max-width: 100%; height: 460px; }
+      .climber-node.left-side { right: calc(50% + 75px); }
+      .climber-node.right-side { left: calc(50% + 75px); }
     }
   </style>
 </head>
@@ -398,10 +431,14 @@
         <div class="brand-icon">🏆</div>
         <div>
           <div class="brand-title">Sales Performance <span>Dashboard</span></div>
-          <div class="brand-sub">Sebulu + SMD Kota • PT. Finansia Multi Finance</div>
+          <div class="brand-sub" id="sub-branch">Sebulu + SMD Kota • PT. Finansia Multi Finance</div>
         </div>
       </div>
-      <div class="period-box">📅 Periode: Bulanan (2026)</div>
+      <div class="header-actions">
+        <div class="period-box" id="period-label">📅 Periode: Bulanan (2026)</div>
+        <label class="upload-btn" for="csv-upload">📂 Update CSV</label>
+        <input type="file" id="csv-upload" accept=".csv" style="display:none;" />
+      </div>
     </div>
 
     <div class="main-grid">
@@ -445,7 +482,7 @@
         </div>
       </div>
 
-      <!-- Tengah: Menara Pendakian -->
+      <!-- Tengah: Menara Pendakian + Karakter & Tali -->
       <div class="tower-stage">
         <div class="summit-banner">
           <span class="crown">👑</span>
@@ -453,12 +490,9 @@
           <div class="sub">TARGET</div>
         </div>
 
-        <div class="tower-body" id="tower-windows">
-          <div class="climber-tag tag-top-right">AFRILYA TASYA <small>299%</small></div>
-          <div class="climber-tag tag-mid-left">YENDINA GIRSANG <small>38%</small></div>
-          <div class="climber-tag tag-mid-right">LISA APRILIA <small>77%</small></div>
-          <div class="climber-tag tag-low-left">KARTIKA <small>215%</small></div>
-          <div class="climber-tag tag-low-right">PUTRI AMELLIA <small>69%</small></div>
+        <div class="tower-scene" id="tower-scene">
+          <div class="tower-body" id="tower-windows"></div>
+          <div id="climbers-layer"></div>
         </div>
       </div>
 
@@ -485,18 +519,21 @@
         </thead>
         <tbody id="sales-table-body"></tbody>
       </table>
+      <div class="status-note" id="data-source-note">Sumber data: Data bawaan (Summary Sales Sebulu)</div>
     </div>
   </div>
 
   <script>
-    const TEAM_SUMMARY = {
+    // Data bawaan awal
+    let currentSummary = {
+      teamName: "SEBULU + SMD KOTA",
       target: 1000000000,
       actual: 644505191,
       gap: -355494809,
       achievement: 64
     };
 
-    const SALES_DATA = [
+    let currentSales = [
       { no: 1,  name: "DIAN NURANI PUTRI ANDIKA", target: 100000000, actual: 101968979, gap: 1968979,    ach: 102 },
       { no: 2,  name: "AFRILYA TASYA",            target: 30000000,  actual: 89818281,  gap: 59818281,   ach: 299 },
       { no: 3,  name: "YULI MAHARANI",            target: 125000000, actual: 87785341,  gap: -37214659,  ach: 70 },
@@ -512,8 +549,16 @@
       { no: 13, name: "YULYA ISMAWATI",           target: 30000000,  actual: 11478062,  gap: -18521938,  ach: 38 }
     ];
 
+    // Isi jendela gedung sekali saja
+    const towerEl = document.getElementById("tower-windows");
+    for (let i = 0; i < 32; i++) {
+      const pane = document.createElement("div");
+      pane.className = "window-pane";
+      towerEl.appendChild(pane);
+    }
+
     function formatID(num) {
-      return Number(num).toLocaleString("id-ID");
+      return Number(num || 0).toLocaleString("id-ID");
     }
 
     function getStatusBadge(ach) {
@@ -522,59 +567,215 @@
       return '<span class="badge badge-progress">On Progress</span>';
     }
 
-    // Isi jendela gedung
-    const towerEl = document.getElementById("tower-windows");
-    for (let i = 0; i < 32; i++) {
-      const pane = document.createElement("div");
-      pane.className = "window-pane";
-      towerEl.appendChild(pane);
+    // Ilustrasi SVG Karakter Kartun Memanjat Tali
+    function getClimberSVG(shirtColor, hairStyle) {
+      const hair = hairStyle === "long"
+        ? `<path d="M18 14 C14 18, 13 28, 17 31 L33 31 C36 27, 35 17, 31 14 Z" fill="#2b1b12"/>`
+        : `<path d="M18 15 C18 9, 32 9, 32 16 C30 13, 21 13, 18 15 Z" fill="#1e1b18"/>`;
+      return `
+        <svg viewBox="0 0 60 68" width="54" height="62" xmlns="http://www.w3.org/2000/svg">
+          <!-- Ransel -->
+          <rect x="10" y="27" width="10" height="15" rx="4" fill="#1e3a8a" stroke="#fff" stroke-width="1.5"/>
+          <!-- Lengan memegang tali -->
+          <path d="M31 28 L46 15" stroke="#fdbba1" stroke-width="5" stroke-linecap="round"/>
+          <path d="M30 34 L45 27" stroke="#fdbba1" stroke-width="5" stroke-linecap="round"/>
+          <!-- Kaki memanjat -->
+          <path d="M23 45 L33 53 L29 62" fill="none" stroke="#1e293b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M21 46 L16 57 L22 63" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Sepatu -->
+          <ellipse cx="30" cy="63" rx="5" ry="3" fill="#facc15"/>
+          <ellipse cx="22" cy="64" rx="5" ry="3" fill="#facc15"/>
+          <!-- Badan / Baju -->
+          <rect x="18" y="25" width="15" height="21" rx="6" fill="${shirtColor}" stroke="#fff" stroke-width="1.5"/>
+          <!-- Rambut & Kepala -->
+          ${hair}
+          <circle cx="25" cy="17" r="8" fill="#fdbba1"/>
+          <!-- Mata & Senyum -->
+          <circle cx="28" cy="16" r="1.3" fill="#1e293b"/>
+          <path d="M26 20 Q29 22 31 19" fill="none" stroke="#991b1b" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      `;
     }
 
-    // Isi KPI Tim
-    document.getElementById("kpi-target").textContent = formatID(TEAM_SUMMARY.target);
-    document.getElementById("kpi-actual").textContent = formatID(TEAM_SUMMARY.actual);
-    document.getElementById("kpi-gap").textContent = formatID(TEAM_SUMMARY.gap);
-    document.getElementById("kpi-ach").textContent = TEAM_SUMMARY.achievement + "%";
-    document.getElementById("kpi-bar").style.width = Math.min(TEAM_SUMMARY.achievement, 100) + "%";
+    function renderDashboard() {
+      // 1. Update KPI Tim
+      document.getElementById("kpi-target").textContent = formatID(currentSummary.target);
+      document.getElementById("kpi-actual").textContent = formatID(currentSummary.actual);
+      document.getElementById("kpi-gap").textContent = formatID(currentSummary.gap);
+      document.getElementById("kpi-ach").textContent = currentSummary.achievement + "%";
+      document.getElementById("kpi-bar").style.width = Math.min(Math.max(currentSummary.achievement, 0), 100) + "%";
 
-    // Urutkan berdasarkan achievement tertinggi untuk panel Ranking
-    const sortedByAch = [...SALES_DATA].sort((a, b) => b.ach - a.ach);
-    const rankListEl = document.getElementById("ranking-list");
-    const maxAch = Math.max(...sortedByAch.map(d => d.ach), 100);
+      // 2. Ranking Top Sales (diurutkan dari Achievement tertinggi)
+      const sortedByAch = [...currentSales].sort((a, b) => b.ach - a.ach);
+      const rankListEl = document.getElementById("ranking-list");
+      rankListEl.innerHTML = "";
+      const maxAch = Math.max(...sortedByAch.map(d => d.ach), 100);
 
-    sortedByAch.forEach((item, idx) => {
-      const widthPct = Math.min(Math.round((item.ach / maxAch) * 100), 100);
-      const medal = idx === 0 ? "🥇 " : idx === 1 ? "🥈 " : idx === 2 ? "🥉 " : `${idx + 1}. `;
-      const div = document.createElement("div");
-      div.className = "rank-item";
-      div.innerHTML = `
-        <div class="rank-top">
-          <span class="rank-name">${medal}${item.name}</span>
-          <span class="rank-pct">${item.ach}%</span>
-        </div>
-        <div class="mini-bar">
-          <div class="mini-fill" style="width: ${widthPct}%;"></div>
-        </div>
-      `;
-      rankListEl.appendChild(div);
+      sortedByAch.forEach((item, idx) => {
+        const widthPct = Math.min(Math.round((item.ach / maxAch) * 100), 100);
+        const medal = idx === 0 ? "🥇 " : idx === 1 ? "🥈 " : idx === 2 ? "🥉 " : `${idx + 1}. `;
+        const div = document.createElement("div");
+        div.className = "rank-item";
+        div.innerHTML = `
+          <div class="rank-top">
+            <span class="rank-name">${medal}${item.name}</span>
+            <span class="rank-pct">${item.ach}%</span>
+          </div>
+          <div class="mini-bar">
+            <div class="mini-fill" style="width: ${widthPct}%;"></div>
+          </div>
+        `;
+        rankListEl.appendChild(div);
+      });
+
+      // 3. Render Top 6 Pendaki di Gedung dengan Tali
+      const climbersLayer = document.getElementById("climbers-layer");
+      climbersLayer.innerHTML = "";
+      const topClimbers = sortedByAch.slice(0, 6);
+      const badgeColors = ["#d97706", "#7e22ce", "#16a34a", "#1d4ed8", "#0284c7", "#be123c"];
+      const shirtColors = ["#f59e0b", "#a855f7", "#22c55e", "#3b82f6", "#06b6d4", "#f43f5e"];
+
+      // Posisi vertikal bertingkat agar label tidak saling bertumpuk
+      const leftSlots = [48, 175, 305];
+      const rightSlots = [28, 155, 285];
+      let leftCount = 0;
+      let rightCount = 0;
+
+      topClimbers.forEach((person, idx) => {
+        const isRight = idx % 2 === 0; // Peringkat 1 di kanan atas, 2 di kiri, dst.
+        const topPx = isRight ? rightSlots[rightCount++] : leftSlots[leftCount++];
+        const sideClass = isRight ? "right-side" : "left-side";
+        const hairType = idx % 2 === 0 ? "long" : "short";
+
+        // Gambar tali vertikal dari atap menara sampai ke tangan karakter
+        const rope = document.createElement("div");
+        rope.className = "rope-line";
+        rope.style.height = (topPx + 24) + "px";
+        rope.style.left = isRight ? "calc(50% + 102px)" : "calc(50% - 105px)";
+        climbersLayer.appendChild(rope);
+
+        // Karakter + Label Nama & Persen
+        const node = document.createElement("div");
+        node.className = `climber-node ${sideClass}`;
+        node.style.top = topPx + "px";
+        node.innerHTML = `
+          <div class="climber-badge" style="background: ${badgeColors[idx % badgeColors.length]};">
+            ${person.name}
+            <small>${person.ach}%</small>
+          </div>
+          <div class="climber-avatar">
+            ${getClimberSVG(shirtColors[idx % shirtColors.length], hairType)}
+          </div>
+        `;
+        climbersLayer.appendChild(node);
+      });
+
+      // 4. Render Tabel Bawah
+      const tbodyEl = document.getElementById("sales-table-body");
+      tbodyEl.innerHTML = "";
+      currentSales.forEach((item, index) => {
+        const gapClass = item.gap >= 0 ? "pos" : "neg";
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td class="center">${item.no || index + 1}</td>
+          <td>${item.name}</td>
+          <td class="num">${formatID(item.target)}</td>
+          <td class="num ${gapClass}">${formatID(item.actual)}</td>
+          <td class="num ${gapClass}">${formatID(item.gap)}</td>
+          <td class="center">${item.ach}%</td>
+          <td class="center">${getStatusBadge(item.ach)}</td>
+        `;
+        tbodyEl.appendChild(tr);
+      });
+    }
+
+    // Parser CSV mengikuti format Summary Sales Sebulu
+    function parseCSVLine(line) {
+      const result = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === "," && !inQuotes) {
+          result.push(cur.trim());
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      result.push(cur.trim());
+      return result;
+    }
+
+    function cleanNumber(val) {
+      if (!val) return 0;
+      const cleaned = val.replace(/,/g, "").replace(/%/g, "").trim();
+      if (!cleaned || cleaned === "-") return 0;
+      return Math.round(parseFloat(cleaned)) || 0;
+    }
+
+    function loadFromCSVText(csvText, sourceLabel) {
+      const lines = csvText.split(/\r?\n/).map(parseCSVLine);
+      const parsedSales = [];
+
+      for (let i = 0; i < lines.length; i++) {
+        const row = lines[i];
+        if (!row || row.length < 6) continue;
+
+        // Baris total tim (contoh: SEBULU + SMD KOTA)
+        if (row[1] && row[1].toUpperCase().includes("SEBULU + SMD KOTA")) {
+          currentSummary = {
+            teamName: row[1],
+            target: cleanNumber(row[2]),
+            actual: cleanNumber(row[3]),
+            gap: cleanNumber(row[4]),
+            achievement: cleanNumber(row[5])
+          };
+        }
+
+        // Baris per marketing (kolom 0 berisi nomor urut 1..20 dan kolom 1 berisi nama)
+        const noVal = parseInt(row[0], 10);
+        const nameVal = (row[1] || "").trim();
+        if (!isNaN(noVal) && noVal > 0 && nameVal.length > 1) {
+          parsedSales.push({
+            no: noVal,
+            name: nameVal,
+            target: cleanNumber(row[2]),
+            actual: cleanNumber(row[3]),
+            gap: cleanNumber(row[4]),
+            ach: cleanNumber(row[5])
+          });
+        }
+      }
+
+      if (parsedSales.length > 0) {
+        currentSales = parsedSales;
+        document.getElementById("data-source-note").textContent = "Sumber data: " + sourceLabel;
+        renderDashboard();
+      }
+    }
+
+    // Event saat user memilih file CSV lewat tombol Update CSV
+    document.getElementById("csv-upload").addEventListener("change", function (e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (evt) {
+        loadFromCSVText(evt.target.result, "File lokal (" + file.name + ")");
+      };
+      reader.readAsText(file);
     });
 
-    // Isi tabel detail (urutan sesuai ranking revenue di CSV)
-    const tbodyEl = document.getElementById("sales-table-body");
-    SALES_DATA.forEach(item => {
-      const gapClass = item.gap >= 0 ? "pos" : "neg";
-      const tr = document.createElement("tr");
-      tr.innerHTML = `
-        <td class="center">${item.no}</td>
-        <td>${item.name}</td>
-        <td class="num">${formatID(item.target)}</td>
-        <td class="num ${gapClass}">${formatID(item.actual)}</td>
-        <td class="num ${gapClass}">${formatID(item.gap)}</td>
-        <td class="center">${item.ach}%</td>
-        <td class="center">${getStatusBadge(item.ach)}</td>
-      `;
-      tbodyEl.appendChild(tr);
-    });
+    // Otomatis cek apakah ada file data.csv di repositori GitHub yang sama
+    fetch("./data.csv?v=" + Date.now())
+      .then(res => {
+        if (!res.ok) throw new Error("Tidak ada data.csv");
+        return res.text();
+      })
+      .then(text => loadFromCSVText(text, "File GitHub (data.csv)"))
+      .catch(() => renderDashboard());
   </script>
 </body>
 </html>
