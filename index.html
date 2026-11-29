@@ -958,18 +958,23 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- MENU 3: FPD (GID: 1807930584)                              -->
+    <!-- MENU 3: FPD (ATAS: GID 1844613568 | BAWAH: GID 1807930584) -->
     <!-- ========================================================= -->
     <div id="view-fpd" class="view-section">
       <div class="sheet-panel">
         <div class="sheet-header">
           <div>
             <h2>⚠️ Monitoring FPD & Konsumen Belum Bayar</h2>
-            <p>Data real-time dari tab <strong>FPD</strong> • Filter nama CRO aktif hanya pada tabel bawah</p>
+            <p>Tabel atas dari sheet <code>gid=1844613568</code> • Tabel bawah dari sheet FPD • Filter nama CRO aktif hanya pada tabel bawah</p>
           </div>
-          <a class="sheet-link-btn" style="background:#e11d2f; border-color:#9f1239;" href="https://docs.google.com/spreadsheets/d/16wUPirwl-UZfr-ao167vxDehFVEcaAyMOqZi4sKwXSk/edit?gid=1807930584#gid=1807930584" target="_blank" rel="noopener">
-            ↗ Buka Sheet FPD
-          </a>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="sheet-link-btn" href="https://docs.google.com/spreadsheets/d/16wUPirwl-UZfr-ao167vxDehFVEcaAyMOqZi4sKwXSk/edit?gid=1844613568#gid=1844613568" target="_blank" rel="noopener">
+              ↗ Buka Sheet Tabel Atas (1844613568)
+            </a>
+            <a class="sheet-link-btn" style="background:#e11d2f; border-color:#9f1239;" href="https://docs.google.com/spreadsheets/d/16wUPirwl-UZfr-ao167vxDehFVEcaAyMOqZi4sKwXSk/edit?gid=1807930584#gid=1807930584" target="_blank" rel="noopener">
+              ↗ Buka Sheet FPD
+            </a>
+          </div>
         </div>
 
         <div class="summary-strip" id="fpd-summary-strip">
@@ -987,25 +992,22 @@
           </div>
         </div>
 
-        <!-- TABEL ATAS: Ringkasan Beban FPD per CRO (Tidak terpengaruh filter tabel bawah) -->
+        <!-- TABEL ATAS: Dari gid=1844613568 (Tidak terpengaruh filter tabel bawah) -->
         <div class="fpd-block">
           <div class="fpd-block-header">
-            <div class="fpd-block-title">📋 Tabel Atas — Ringkasan Beban FPD per CRO</div>
-            <div class="fpd-block-sub">Seluruh data rekap CRO tetap tampil penuh</div>
+            <div class="fpd-block-title">📋 Tabel Atas — Data Sheet (gid=1844613568)</div>
+            <div class="fpd-block-sub">Seluruh data dari sheet tujuan tampil penuh tanpa filter bawah</div>
           </div>
           <div class="table-scroll">
             <table>
               <thead id="fpd-top-thead">
                 <tr>
                   <th class="center fpd-th-blue">No</th>
-                  <th class="fpd-th-blue">Nama CRO</th>
-                  <th class="num fpd-th-blue">Count of LOAN</th>
-                  <th class="center fpd-th-blue">%</th>
-                  <th class="center fpd-th-blue">Target Minimal / Sisa</th>
+                  <th class="fpd-th-blue">Data</th>
                 </tr>
               </thead>
               <tbody id="fpd-top-tbody">
-                <tr><td colspan="5" class="center">Memuat tabel atas FPD...</td></tr>
+                <tr><td colspan="2" class="center">Memuat tabel atas dari sheet (gid=1844613568)...</td></tr>
               </tbody>
             </table>
           </div>
@@ -1562,92 +1564,140 @@
       });
     }
 
-    function renderFPDRows(rawRows) {
+    // Tabel Atas: dirender langsung dari gid=1844613568
+    function renderFPDTopFromTargetSheet(rawRows) {
+      const rows = trimEmptyTrailingCols(rawRows);
+      const thead = document.getElementById("fpd-top-thead");
+      const tbody = document.getElementById("fpd-top-tbody");
+
+      if (!rows.length) {
+        thead.innerHTML = `<tr><th class="center fpd-th-blue">No</th><th class="fpd-th-blue">Data</th></tr>`;
+        tbody.innerHTML = `<tr><td colspan="2" class="center">Tidak ada data pada sheet (gid=1844613568).</td></tr>`;
+        return false;
+      }
+
+      let headerIdx = rows.findIndex(r =>
+        r.some(c => {
+          const up = String(c || "").toUpperCase();
+          return up.includes("ROW LABELS") || up.includes("COUNT OF LOAN") || up === "CRO" || up.includes("LOAN");
+        })
+      );
+      if (headerIdx === -1) headerIdx = 0;
+
+      const headers = rows[headerIdx];
+      thead.innerHTML = `<tr><th class="center fpd-th-blue">No</th>${headers
+        .map((h, idx) => `<th class="${idx > 0 ? "center" : ""} fpd-th-blue">${h || "Kolom " + (idx + 1)}</th>`)
+        .join("")}</tr>`;
+
+      tbody.innerHTML = "";
+      let rowNum = 0;
+      for (let i = headerIdx + 1; i < rows.length; i++) {
+        const r = rows[i];
+        const firstVal = String(r[0] || "").trim();
+        if (!firstVal) continue;
+
+        const isTotal = firstVal.toUpperCase().includes("GRAND TOTAL") || firstVal.toUpperCase() === "TOTAL";
+        if (!isTotal) rowNum++;
+
+        const tr = document.createElement("tr");
+        if (isTotal) {
+          tr.style.background = "#e0f2fe";
+          tr.style.fontWeight = "900";
+        }
+
+        let cellsHtml = `<td class="center">${isTotal ? "Σ" : rowNum}</td>`;
+        for (let c = 0; c < headers.length; c++) {
+          const val = r[c] !== undefined && r[c] !== "" ? r[c] : "-";
+          const strVal = String(val).trim();
+          const numCls = strVal.startsWith("-") ? "neg" : "";
+          cellsHtml += `<td class="${c > 0 ? "center" : ""} ${numCls}">${val}</td>`;
+        }
+        tr.innerHTML = cellsHtml;
+        tbody.appendChild(tr);
+      }
+
+      return rowNum > 0;
+    }
+
+    // Tabel Bawah & Summary KPI: dirender dari sheet FPD (gid=1807930584)
+    function renderFPDBottomFromFPDSheet(rawRows) {
       const rows = trimEmptyTrailingCols(rawRows);
       if (!rows.length) return false;
 
       let headerIdx = rows.findIndex(r =>
         r.some(c => {
           const up = String(c || "").toUpperCase();
-          return up.includes("ROW LABELS") || up.includes("COUNT OF LOAN") || up === "CRO";
+          return up.includes("ROW LABELS") || up.includes("COUNT OF LOAN") || up === "CRO" || up.includes("CUSTOMER");
         })
       );
       if (headerIdx === -1) headerIdx = 0;
 
-      const topTbody = document.getElementById("fpd-top-tbody");
-      topTbody.innerHTML = "";
+      const headerRow = rows[headerIdx].map(c => String(c || "").trim().toUpperCase());
+      const croColIdx = headerRow.findIndex(h => h === "CRO" || h.includes("ROW LABELS") || h.includes("NAMA CRO"));
+      const custColIdx = headerRow.findIndex(h => h.includes("CUSTOMER") || h.includes("KONSUMEN"));
+      const loanColIdx = headerRow.findIndex(h => h.includes("COUNT OF LOAN") || h === "LOAN" || h === "FPD");
+      const statColIdx = headerRow.findIndex(h => h === "STAT" || h.includes("STATUS"));
+      const bayarColIdx = headerRow.findIndex(h => h === "BAYAR");
 
       let rowNum = 0;
       let totalLoan = 0;
       let highestLoan = -1;
       let highestCRO = "-";
+      const croCounts = {};
       const croList = [];
       const builtBottomItems = [];
 
       for (let i = headerIdx + 1; i < rows.length; i++) {
         const r = rows[i];
-        const label = String(r[0] || "").trim();
-        if (!label) continue;
+        const firstVal = String(r[0] || "").trim();
+        if (!firstVal) continue;
 
-        const isGrandTotal = label.toUpperCase().includes("GRAND TOTAL") || label.toUpperCase() === "TOTAL";
-        if (!isGrandTotal) rowNum++;
+        const isGrandTotal = firstVal.toUpperCase().includes("GRAND TOTAL") || firstVal.toUpperCase() === "TOTAL";
+        if (isGrandTotal) continue;
 
-        const loanVal = cleanNumber(r[1]);
-        const pctVal = r[2] !== undefined && r[2] !== "" ? String(r[2]).trim() : "-";
-        const remVal = r[3] !== undefined && r[3] !== "" ? String(r[3]).trim() : "-";
+        rowNum++;
+        const croName = croColIdx >= 0 ? String(r[croColIdx] || "").trim() : firstVal;
+        const custName = custColIdx >= 0 ? String(r[custColIdx] || "").trim() : "";
+        const rawLoan = loanColIdx >= 0 ? r[loanColIdx] : r[1];
+        const loanVal = loanColIdx >= 0 && headerRow[loanColIdx] === "LOAN" ? 1 : Math.max(cleanNumber(rawLoan), 1);
 
-        if (!isGrandTotal) {
-          croList.push(label);
-          if (loanVal > 0) {
-            totalLoan += loanVal;
-            if (loanVal > highestLoan) {
-              highestLoan = loanVal;
-              highestCRO = `${label} (${loanVal})`;
-            }
-          }
-
-          // Jika sheet memiliki kolom konsumen/status tambahan (misal kolom E/F), ambil sebagai detail konsumen belum bayar
-          const extraConsumer = r[4] !== undefined && String(r[4]).trim() !== "" ? String(r[4]).trim() : "";
-          const extraStatus = r[5] !== undefined && String(r[5]).trim() !== "" ? String(r[5]).trim() : "FPD Belum Bayar";
-
-          if (loanVal > 0 || extraConsumer) {
-            builtBottomItems.push({
-              cro: label,
-              consumer: extraConsumer || `Beban FPD (${loanVal} Loan)`,
-              loan: loanVal,
-              pct: pctVal,
-              rem: remVal,
-              status: extraStatus
-            });
-          }
+        if (croName) {
+          croList.push(croName);
+          croCounts[croName] = (croCounts[croName] || 0) + loanVal;
+          totalLoan += loanVal;
         }
 
-        const tr = document.createElement("tr");
-        if (isGrandTotal) {
-          tr.style.background = "#e0f2fe";
-          tr.style.fontWeight = "900";
-        }
+        const statVal = statColIdx >= 0 ? String(r[statColIdx] || "").trim() : "";
+        const bayarVal = bayarColIdx >= 0 ? cleanNumber(r[bayarColIdx]) : 0;
+        const isUnpaid =
+          statVal.startsWith("-") ||
+          bayarVal === 0 ||
+          String(r[5] || "").toLowerCase().includes("belum");
 
-        const pctCls = pctVal.startsWith("-") ? "neg" : "";
-        const remCls = remVal.startsWith("-") ? "neg" : (!isNaN(Number(remVal)) && Number(remVal) > 0 ? "pos" : "");
-
-        tr.innerHTML = `
-          <td class="center">${isGrandTotal ? "Σ" : rowNum}</td>
-          <td style="font-weight:${isGrandTotal ? "900" : "700"};">${label}</td>
-          <td class="num ${loanVal > 0 ? "neg" : ""}">${formatID(loanVal)}</td>
-          <td class="center ${pctCls}">${pctVal}</td>
-          <td class="center ${remCls}">${remVal}</td>
-        `;
-        topTbody.appendChild(tr);
+        builtBottomItems.push({
+          cro: croName || "-",
+          consumer: custName || `Beban FPD (${loanVal} Loan)`,
+          loan: loanVal,
+          pct: statVal || "-",
+          rem: bayarVal ? formatID(bayarVal) : "0",
+          status: isUnpaid ? "Belum Bayar" : (statVal || "Terdata")
+        });
       }
+
+      Object.entries(croCounts).forEach(([name, cnt]) => {
+        if (cnt > highestLoan) {
+          highestLoan = cnt;
+          highestCRO = `${name} (${cnt})`;
+        }
+      });
 
       fpdBottomRecords = builtBottomItems;
       populateCRODropdown(croList);
       applyFPDBottomFilter();
 
       document.getElementById("fpd-total-loan").textContent = formatID(totalLoan);
-      document.getElementById("fpd-total-cro").textContent = rowNum + " CRO";
-      document.getElementById("fpd-top-cro").textContent = highestCRO;
+      document.getElementById("fpd-total-cro").textContent = new Set(croList).size + " CRO";
+      document.getElementById("fpd-top-cro").textContent = highestLoan >= 0 ? highestCRO : "-";
       return rowNum > 0;
     }
 
@@ -1655,7 +1705,8 @@
     const GIDS = {
       dashboard: "111500474",
       apply: "969501631",
-      fpd: "1807930584"
+      fpdTop: "1844613568",
+      fpdBottom: "1807930584"
     };
 
     function fetchSheetViaJSONP(gid) {
@@ -1711,15 +1762,17 @@
       }
 
       try {
-        const [dashRows, applyRows, fpdRows] = await Promise.all([
+        const [dashRows, applyRows, fpdTopRows, fpdBottomRows] = await Promise.all([
           fetchSheetRows(GIDS.dashboard),
           fetchSheetRows(GIDS.apply),
-          fetchSheetRows(GIDS.fpd)
+          fetchSheetRows(GIDS.fpdTop),
+          fetchSheetRows(GIDS.fpdBottom)
         ]);
 
         applyDashboardRows(dashRows);
         renderApplyLimitRows(applyRows);
-        renderFPDRows(fpdRows);
+        renderFPDTopFromTargetSheet(fpdTopRows);
+        renderFPDBottomFromFPDSheet(fpdBottomRows);
 
         const timeStr = new Date().toLocaleTimeString("id-ID", {
           hour: "2-digit",
