@@ -950,17 +950,27 @@
       }
     }
 
-    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/16wUPirwl-UZfr-ao167vxDehFVEcaAyMOqZi4sKwXSk/edit?gid=111500474#gid=111500474";
+    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/16wUPirwl-UZfr-ao167vxDehFVEcaAyMOqZi4sKwXSk/export?format=csv&gid=111500474";
 
-    fetch(GOOGLE_SHEET_CSV_URL + "&t=" + Date.now())
-      .then(res => {
-        if (!res.ok) throw new Error("Gagal mengambil data Google Sheets");
-        return res.text();
-      })
-      .then(text => loadFromCSVText(text, "Google Sheets (Live)"))
-      .catch(() => {
-        document.getElementById("data-source-note").textContent = "Sumber data: Data lokal (pastikan akses Google Sheets 'Anyone with the link can view')";
-        renderDashboard();
+function syncFromGoogleSheets() {
+  fetch(GOOGLE_SHEET_CSV_URL + "&t=" + Date.now())
+    .then(res => {
+      if (!res.ok) throw new Error("Gagal mengambil data Google Sheets");
+      return res.text();
+    })
+    .then(text => loadFromCSVText(text, "Google Sheets (Live)"))
+    .catch(() => {
+      document.getElementById("data-source-note").textContent =
+        "Sumber data: Data lokal (pastikan akses Google Sheets 'Anyone with the link can view')";
+      renderDashboard();
+    });
+}
+
+// Ambil data pertama kali saat halaman dibuka
+syncFromGoogleSheets();
+
+// Otomatis cek update dari Google Sheets setiap 5 menit (300000 ms)
+setInterval(syncFromGoogleSheets, 300000);
       });
   </script>
 </body>
