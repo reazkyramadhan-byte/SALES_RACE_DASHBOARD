@@ -726,7 +726,7 @@
     th {
       background: #0c4a6e;
       color: #fff;
-      padding: 10px 12px;
+      padding: 10px 10px;
       text-align: left;
       font-weight: 700;
     }
@@ -743,7 +743,7 @@
     th.center, td.center { text-align: center; }
 
     td {
-      padding: 9px 12px;
+      padding: 8px 10px;
       border-bottom: 1px solid #e0f2fe;
       font-weight: 600;
     }
@@ -751,6 +751,13 @@
     tr:hover td { background: #f0f9ff; }
     .pos { color: #15803d; font-weight: 800; }
     .neg { color: #e11d2f; font-weight: 800; }
+
+    /* Highlight sel bernilai 0 berwarna merah */
+    td.zero-cell {
+      background: #fee2e2 !important;
+      color: #b91c1c !important;
+      font-weight: 800;
+    }
 
     .badge {
       display: inline-block;
@@ -923,7 +930,7 @@
         <div class="sheet-header">
           <div>
             <h2>💳 Monitoring APPLY LIMIT</h2>
-            <p>Data real-time langsung dari tab <strong>APPLY LIMIT</strong> Google Sheets</p>
+            <p>Data per tanggal (1–31) langsung dari tab <strong>APPLY LIMIT</strong> • Nilai <strong>0</strong> ditandai warna merah</p>
           </div>
           <a class="sheet-link-btn" href="https://docs.google.com/spreadsheets/d/16wUPirwl-UZfr-ao167vxDehFVEcaAyMOqZi4sKwXSk/edit?gid=969501631#gid=969501631" target="_blank" rel="noopener">
             ↗ Buka Sheet APPLY LIMIT
@@ -947,10 +954,11 @@
               <tr>
                 <th class="center">No</th>
                 <th>Marketing</th>
+                <th class="center">TOTAL</th>
               </tr>
             </thead>
             <tbody id="apply-tbody">
-              <tr><td colspan="2" class="center">Memuat data APPLY LIMIT dari Google Sheets...</td></tr>
+              <tr><td colspan="3" class="center">Memuat data APPLY LIMIT dari Google Sheets...</td></tr>
             </tbody>
           </table>
         </div>
@@ -992,10 +1000,10 @@
           </div>
         </div>
 
-        <!-- TABEL ATAS: WARNING FPD >20% EXIT -->
+        <!-- TABEL ATAS: Dari gid=1844613568 (Tidak terpengaruh filter tabel bawah) -->
         <div class="fpd-block">
           <div class="fpd-block-header">
-            <div class="fpd-block-title">📋 Data SISA FPD</div>
+            <div class="fpd-block-title">📋 Tabel Atas — Data Sheet (gid=1844613568)</div>
             <div class="fpd-block-sub">Seluruh data dari sheet tujuan tampil penuh tanpa filter bawah</div>
           </div>
           <div class="table-scroll">
@@ -1013,10 +1021,10 @@
           </div>
         </div>
 
-        <!-- TABEL BAWAH: Daftar Konsumen FPD Belum Bayar -->
+        <!-- TABEL BAWAH: Daftar Konsumen FPD Belum Bayar (Hanya tabel ini yang difilter) -->
         <div class="fpd-block" style="border-color:#fecdd3;">
           <div class="fpd-block-header">
-            <div class="fpd-block-title" style="color:#9f1239;">🔎Konsumen FPD Belum Bayar (Per CRO)</div>
+            <div class="fpd-block-title" style="color:#9f1239;">🔎 Tabel Bawah — Konsumen FPD Belum Bayar (Per CRO)</div>
             <div class="fpd-block-sub" style="color:#be123c;">Ketik atau pilih nama CRO untuk mencari konsumen FPD yang belum bayar</div>
           </div>
 
@@ -1444,45 +1452,80 @@
         .filter(r => r.some(cell => String(cell || "").trim() !== ""));
     }
 
+    // Format header kolom tanggal 1..31 & warna merah jika nilai 0 pada tabel APPLY LIMIT
     function renderApplyLimitRows(rawRows) {
       const rows = trimEmptyTrailingCols(rawRows);
       if (!rows.length) return false;
 
-      let headerRowIndex = rows.findIndex(r =>
-        r.some(c => String(c || "").toUpperCase().includes("MARKETING"))
+      let dateHeaderIdx = rows.findIndex(r =>
+        r.some(c => String(c || "").trim() === "1") &&
+        r.some(c => String(c || "").trim() === "2")
       );
-      if (headerRowIndex === -1) headerRowIndex = 0;
+      if (dateHeaderIdx === -1) {
+        dateHeaderIdx = rows.findIndex(r =>
+          r.some(c => String(c || "").toUpperCase().includes("MARKETING"))
+        );
+      }
+      if (dateHeaderIdx === -1) dateHeaderIdx = 0;
 
-      const headers = rows[headerRowIndex];
+      const srcHeaders = rows[dateHeaderIdx];
+      const totalCols = Math.max(srcHeaders.length, 33); // Kolom A=Marketing, B=TOTAL, C..AG=Tanggal 1..31
+
+      const normalizedHeaders = [];
+      for (let c = 0; c < totalCols; c++) {
+        if (c === 0) {
+          normalizedHeaders.push("Marketing");
+        } else if (c === 1) {
+          normalizedHeaders.push("TOTAL");
+        } else {
+          const dayNum = c - 1; // c=2 -> 1, c=3 -> 2, ..., c=32 -> 31
+          const hVal = String(srcHeaders[c] || "").trim();
+          normalizedHeaders.push(/^\d{1,2}$/.test(hVal) ? hVal : String(dayNum));
+        }
+      }
+
       const thead = document.getElementById("apply-thead");
       const tbody = document.getElementById("apply-tbody");
 
-      thead.innerHTML = `<tr><th class="center">No</th>${headers
-        .map((h, idx) => `<th class="${idx > 0 ? "center" : ""}">${h || "Kolom " + (idx + 1)}</th>`)
+      thead.innerHTML = `<tr><th class="center">No</th>${normalizedHeaders
+        .map((h, idx) => `<th class="${idx > 0 ? "center" : ""}">${h}</th>`)
         .join("")}</tr>`;
 
       tbody.innerHTML = "";
       let count = 0;
-      for (let i = headerRowIndex + 1; i < rows.length; i++) {
+
+      for (let i = dateHeaderIdx + 1; i < rows.length; i++) {
         const r = rows[i];
         const firstVal = String(r[0] || "").trim();
-        if (!firstVal || firstVal.toUpperCase() === "MARKETING") continue;
+        if (!firstVal || firstVal.toUpperCase() === "MARKETING" || firstVal.toUpperCase() === "TANGGAL") continue;
 
-        if (firstVal.toUpperCase().includes("SEBULU")) {
+        const isTeamRow = firstVal.toUpperCase().includes("SEBULU");
+        if (isTeamRow) {
           document.getElementById("apply-team-name").textContent = firstVal;
         }
 
         count++;
         const tr = document.createElement("tr");
-        const isTeamRow = firstVal.toUpperCase().includes("SEBULU");
         tr.style.background = isTeamRow ? "#e0f2fe" : "";
         tr.style.fontWeight = isTeamRow ? "800" : "600";
 
         let cellsHtml = `<td class="center">${isTeamRow ? "★" : count}</td>`;
-        for (let c = 0; c < headers.length; c++) {
-          const val = r[c] !== undefined && r[c] !== "" ? r[c] : "-";
-          cellsHtml += `<td class="${c > 0 ? "center" : ""}">${val}</td>`;
+
+        for (let c = 0; c < normalizedHeaders.length; c++) {
+          const rawCell = r[c];
+          const strCell = rawCell !== undefined && rawCell !== null ? String(rawCell).trim() : "";
+
+          if (c === 0) {
+            cellsHtml += `<td>${strCell || "-"}</td>`;
+          } else {
+            const numVal = cleanNumber(strCell);
+            const isZero = strCell === "0" || (c >= 2 && numVal === 0);
+            const zeroClass = isZero ? "zero-cell" : "";
+            const displayVal = strCell !== "" ? strCell : "0";
+            cellsHtml += `<td class="center ${zeroClass}">${displayVal}</td>`;
+          }
         }
+
         tr.innerHTML = cellsHtml;
         tbody.appendChild(tr);
       }
@@ -1609,8 +1652,8 @@
         for (let c = 0; c < headers.length; c++) {
           const val = r[c] !== undefined && r[c] !== "" ? r[c] : "-";
           const strVal = String(val).trim();
-          const numCls = strVal.startsWith("-") ? "neg" : "";
-          cellsHtml += `<td class="${c > 0 ? "center" : ""} ${numCls}">${val}</td>`;
+          const zeroCls = strVal === "0" ? "zero-cell" : (strVal.startsWith("-") ? "neg" : "");
+          cellsHtml += `<td class="${c > 0 ? "center" : ""} ${zeroCls}">${val}</td>`;
         }
         tr.innerHTML = cellsHtml;
         tbody.appendChild(tr);
