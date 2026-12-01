@@ -1,1844 +1,673 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kreditplus — Sales Performance Dashboard (Revenue)</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    body {
-      min-height: 100vh;
-      background: linear-gradient(180deg, #0077b6 0%, #009fe3 48%, #e0f2fe 100%);
-      color: #0f172a;
-      padding: 18px;
-      overflow-x: hidden;
-    }
-
-    .container {
-      max-width: 1420px;
-      margin: 0 auto;
-    }
-
-    /* Header */
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .brand-box {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: rgba(12, 74, 110, 0.94);
-      border: 2px solid #f5b817;
-      border-radius: 16px;
-      padding: 10px 18px;
-      color: #fff;
-      box-shadow: 0 8px 20px rgba(12, 74, 110, 0.32);
-    }
-
-    .kp-logo-img-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #ffffff;
-      padding: 6px 12px;
-      border-radius: 12px;
-      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
-      flex-shrink: 0;
-    }
-
-    .kp-logo-svg {
-      height: 44px;
-      width: auto;
-      display: block;
-    }
-
-    .brand-title {
-      font-size: 20px;
-      font-weight: 800;
-      font-style: italic;
-      letter-spacing: 0.3px;
-    }
-
-    .brand-title span { color: #fde047; }
-    .brand-sub { font-size: 12px; color: #e0f2fe; font-weight: 600; }
-
-    .header-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .date-box {
-      background: rgba(12, 74, 110, 0.94);
-      color: #fff;
-      border: 2px solid #f5b817;
-      border-radius: 14px;
-      padding: 10px 16px;
-      font-weight: 700;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 6px 16px rgba(12, 74, 110, 0.28);
-    }
-
-    .date-box span {
-      color: #fde047;
-    }
-
-    .sync-btn {
-      background: #f5b817;
-      color: #0c4a6e;
-      border: 2px solid #ffffff;
-      border-radius: 14px;
-      padding: 10px 14px;
-      font-weight: 800;
-      font-size: 13px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 0 6px 16px rgba(12, 74, 110, 0.25);
-      transition: transform 0.15s ease, background 0.2s ease;
-    }
-
-    .sync-btn:hover {
-      background: #fde047;
-      transform: translateY(-1px);
-    }
-
-    /* Navigation Menu Bar */
-    .nav-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 16px;
-      background: rgba(12, 74, 110, 0.88);
-      padding: 8px;
-      border-radius: 16px;
-      border: 2px solid rgba(245, 184, 23, 0.75);
-      box-shadow: 0 6px 18px rgba(12, 74, 110, 0.24);
-    }
-
-    .nav-btn {
-      flex: 1;
-      min-width: 170px;
-      padding: 11px 18px;
-      border: 2px solid transparent;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.12);
-      color: #e0f2fe;
-      font-size: 14px;
-      font-weight: 800;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: all 0.2s ease;
-    }
-
-    .nav-btn:hover {
-      background: rgba(255, 255, 255, 0.24);
-      color: #ffffff;
-    }
-
-    .nav-btn.active {
-      background: linear-gradient(180deg, #f5b817 0%, #eab308 100%);
-      color: #0c4a6e;
-      border-color: #ffffff;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    }
-
-    .nav-btn.active.fpd-tab {
-      background: linear-gradient(180deg, #e11d2f 0%, #be123c 100%);
-      color: #ffffff;
-      border-color: #fde047;
-    }
-
-    .view-section {
-      display: none;
-    }
-
-    .view-section.active {
-      display: block;
-    }
-
-    /* Main Grid (Dashboard View) */
-    .main-grid {
-      display: grid;
-      grid-template-columns: 275px 1fr 355px;
-      gap: 16px;
-      align-items: start;
-    }
-
-    /* Left KPI Column */
-    .kpi-col {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .tagline {
-      color: #ffffff;
-      font-weight: 900;
-      font-style: italic;
-      font-size: 23px;
-      line-height: 1.15;
-      text-shadow: 0 3px 10px rgba(12, 74, 110, 0.65);
-      margin-bottom: 4px;
-    }
-
-    .tagline span { color: #fde047; }
-
-    .kpi-card {
-      background: rgba(255, 255, 255, 0.97);
-      border: 2px solid #bae6fd;
-      border-left: 5px solid #009fe3;
-      border-radius: 16px;
-      padding: 13px 15px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      box-shadow: 0 8px 18px rgba(12, 74, 110, 0.18);
-    }
-
-    .kpi-icon { font-size: 26px; flex-shrink: 0; }
-    .kpi-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: #0369a1;
-      text-transform: uppercase;
-    }
-    .kpi-value {
-      font-size: 20px;
-      font-weight: 900;
-      margin-top: 2px;
-    }
-
-    .val-blue { color: #0284c7; }
-    .val-green { color: #15803d; }
-    .val-red { color: #e11d2f; }
-
-    .progress-wrap {
-      width: 100%;
-      height: 10px;
-      background: #e0f2fe;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 6px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #009fe3, #f5b817);
-      border-radius: 999px;
-      transition: width 0.4s ease;
-    }
-
-    /* Center Tower Stage */
-    .tower-stage {
-      background: linear-gradient(180deg, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.2) 100%);
-      border: 2px solid rgba(255, 255, 255, 0.85);
-      border-radius: 22px;
-      padding: 16px 14px 0;
-      box-shadow: 0 12px 28px rgba(12, 74, 110, 0.24);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .summit-banner {
-      width: fit-content;
-      margin: 0 auto 10px;
-      background: linear-gradient(180deg, #e11d2f, #9f1239);
-      color: #fff;
-      border: 3px solid #f5b817;
-      border-radius: 16px;
-      padding: 6px 22px;
-      text-align: center;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.22);
-      position: relative;
-      z-index: 6;
-    }
-
-    .summit-banner .crown { font-size: 18px; display: block; margin-bottom: -2px; }
-    .summit-banner .pct { font-size: 18px; font-weight: 900; color: #fde047; }
-    .summit-banner .sub { font-size: 10px; letter-spacing: 1.2px; font-weight: 800; }
-
-    .tower-scene {
-      position: relative;
-      width: 100%;
-      max-width: 660px;
-      height: 440px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: center;
-    }
-
-    .tower-body {
-      position: relative;
-      width: 220px;
-      height: 440px;
-      background: linear-gradient(180deg, #0284c7 0%, #0c4a6e 100%);
-      border: 3px solid #f5b817;
-      border-bottom: none;
-      border-radius: 14px 14px 0 0;
-      box-shadow: 0 14px 26px rgba(12, 74, 110, 0.35);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      grid-template-rows: repeat(8, 1fr);
-      gap: 5px;
-      padding: 10px;
-      z-index: 2;
-    }
-
-    .window-pane {
-      background: rgba(224, 242, 254, 0.78);
-      border-radius: 3px;
-      border: 1px solid rgba(255, 255, 255, 0.65);
-    }
-
-    .climber-node {
-      position: absolute;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      z-index: 5;
-      transition: top 0.55s ease;
-    }
-
-    .climber-node.left-side {
-      right: calc(50% + 86px);
-      flex-direction: row;
-    }
-
-    .climber-node.right-side {
-      left: calc(50% + 86px);
-      flex-direction: row-reverse;
-    }
-
-    .climber-avatar {
-      position: relative;
-      width: 56px;
-      height: 64px;
-      flex-shrink: 0;
-      filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.32));
-      animation: climbPull 2.2s ease-in-out infinite;
-    }
-
-    .climber-node.right-side .climber-avatar svg {
-      transform: scaleX(-1);
-    }
-
-    .rope-line {
-      position: absolute;
-      top: 4px;
-      width: 3px;
-      background: repeating-linear-gradient(
-        180deg,
-        #ffffff 0px,
-        #ffffff 6px,
-        #f5b817 6px,
-        #f5b817 10px
-      );
-      border-radius: 2px;
-      z-index: 4;
-      box-shadow: 0 0 4px rgba(0,0,0,0.28);
-      transition: height 0.55s ease;
-    }
-
-    .climber-badge {
-      padding: 6px 10px;
-      border-radius: 12px;
-      color: #fff;
-      font-weight: 800;
-      font-size: 11px;
-      line-height: 1.25;
-      box-shadow: 0 6px 14px rgba(0,0,0,0.28);
-      border: 2px solid #fff;
-      white-space: nowrap;
-      text-align: center;
-    }
-
-    .climber-badge small {
-      display: block;
-      font-size: 12px;
-      font-weight: 900;
-      color: #fde047;
-    }
-
-    @keyframes climbPull {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-5px) rotate(-2deg); }
-    }
-
-    .ground-base {
-      margin: 0 -14px;
-      background: linear-gradient(180deg, #0284c7 0%, #0369a1 38%, #0c4a6e 39%, #082f49 100%);
-      border-top: 3px solid #f5b817;
-      padding: 10px 14px 14px;
-      position: relative;
-      z-index: 6;
-    }
-
-    .ground-title {
-      text-align: center;
-      font-size: 11px;
-      font-weight: 900;
-      color: #fde047;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      text-shadow: 0 1px 3px rgba(0,0,0,0.6);
-      margin-bottom: 8px;
-    }
-
-    .waiting-row {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-    }
-
-    .waiter-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      background: rgba(255, 255, 255, 0.96);
-      border: 2px solid #f5b817;
-      border-radius: 12px;
-      padding: 5px 8px;
-      min-width: 96px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.25);
-      animation: waitBounce 2.6s ease-in-out infinite;
-    }
-
-    .waiter-card:nth-child(even) {
-      animation-delay: 0.6s;
-    }
-
-    .waiter-name {
-      font-size: 10px;
-      font-weight: 800;
-      color: #0c4a6e;
-      text-align: center;
-      max-width: 92px;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .waiter-rev {
-      font-size: 10px;
-      font-weight: 900;
-      color: #e11d2f;
-    }
-
-    @keyframes waitBounce {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-3px); }
-    }
-
-    /* Right Ranking Card */
-    .ranking-card {
-      background: rgba(12, 74, 110, 0.94);
-      border: 2px solid #f5b817;
-      border-radius: 20px;
-      padding: 14px;
-      color: #fff;
-      box-shadow: 0 10px 24px rgba(12, 74, 110, 0.3);
-    }
-
-    .ranking-title {
-      text-align: center;
-      font-size: 17px;
-      font-weight: 800;
-      font-style: italic;
-      color: #fde047;
-      margin-bottom: 12px;
-    }
-
-    .rank-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      max-height: 555px;
-      overflow-y: auto;
-      padding-right: 4px;
-    }
-
-    .rank-item {
-      background: rgba(255, 255, 255, 0.14);
-      border-radius: 12px;
-      padding: 8px 10px;
-    }
-
-    .rank-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-
-    .rank-name { flex: 1; text-transform: uppercase; }
-    .rank-rev { font-size: 13px; font-weight: 900; color: #fde047; }
-    .rank-sub { font-size: 11px; color: #e0f2fe; margin-top: 2px; }
-
-    .mini-bar {
-      width: 100%;
-      height: 6px;
-      background: rgba(255, 255, 255, 0.22);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 5px;
-    }
-
-    .mini-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #f5b817, #fde047);
-      border-radius: 999px;
-    }
-
-    /* Sheet Views (Apply Limit & FPD) */
-    .sheet-panel {
-      background: rgba(255, 255, 255, 0.98);
-      border: 2px solid #bae6fd;
-      border-radius: 20px;
-      padding: 18px;
-      box-shadow: 0 12px 28px rgba(12, 74, 110, 0.22);
-    }
-
-    .sheet-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-      border-bottom: 2px solid #e0f2fe;
-    }
-
-    .sheet-header h2 {
-      font-size: 20px;
-      font-weight: 900;
-      color: #0c4a6e;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .sheet-header p {
-      font-size: 13px;
-      color: #0369a1;
-      font-weight: 600;
-      margin-top: 2px;
-    }
-
-    .sheet-link-btn {
-      background: #009fe3;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 9px 14px;
-      border-radius: 12px;
-      font-size: 12px;
-      font-weight: 800;
-      border: 2px solid #0c4a6e;
-      transition: background 0.2s ease;
-    }
-
-    .sheet-link-btn:hover {
-      background: #0284c7;
-    }
-
-    .summary-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-
-    .mini-kpi {
-      background: #f0f9ff;
-      border: 2px solid #bae6fd;
-      border-left: 5px solid #009fe3;
-      border-radius: 14px;
-      padding: 12px 14px;
-    }
-
-    .mini-kpi.red-accent {
-      background: #fff1f2;
-      border-color: #fecdd3;
-      border-left-color: #e11d2f;
-    }
-
-    .mini-kpi .lbl {
-      font-size: 11px;
-      font-weight: 800;
-      color: #0369a1;
-      text-transform: uppercase;
-    }
-
-    .mini-kpi.red-accent .lbl {
-      color: #be123c;
-    }
-
-    .mini-kpi .val {
-      font-size: 20px;
-      font-weight: 900;
-      color: #0c4a6e;
-      margin-top: 3px;
-    }
-
-    .mini-kpi.red-accent .val {
-      color: #e11d2f;
-    }
-
-    /* Dual Table Blocks in FPD */
-    .fpd-block {
-      margin-top: 16px;
-      background: #ffffff;
-      border: 2px solid #e0f2fe;
-      border-radius: 16px;
-      padding: 14px;
-      box-shadow: 0 4px 12px rgba(12, 74, 110, 0.08);
-    }
-
-    .fpd-block-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .fpd-block-title {
-      font-size: 15px;
-      font-weight: 900;
-      color: #0c4a6e;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .fpd-block-sub {
-      font-size: 12px;
-      color: #0369a1;
-      font-weight: 600;
-    }
-
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-      background: #fff1f2;
-      border: 2px solid #fecdd3;
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-bottom: 12px;
-    }
-
-    .filter-bar label {
-      font-size: 12px;
-      font-weight: 800;
-      color: #9f1239;
-    }
-
-    .filter-input, .filter-select {
-      padding: 8px 12px;
-      border: 2px solid #fda4af;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      color: #0f172a;
-      background: #ffffff;
-      outline: none;
-      min-width: 220px;
-    }
-
-    .filter-input:focus, .filter-select:focus {
-      border-color: #e11d2f;
-      box-shadow: 0 0 0 3px rgba(225, 29, 47, 0.14);
-    }
-
-    .filter-reset-btn {
-      padding: 8px 12px;
-      border-radius: 10px;
-      border: 2px solid #9f1239;
-      background: #ffe4e6;
-      color: #9f1239;
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .filter-reset-btn:hover {
-      background: #e11d2f;
-      color: #ffffff;
-    }
-
-    .filter-count {
-      margin-left: auto;
-      font-size: 12px;
-      font-weight: 800;
-      color: #9f1239;
-    }
-
-    /* Tables */
-    .table-section {
-      margin-top: 18px;
-      background: rgba(255, 255, 255, 0.98);
-      border: 2px solid #bae6fd;
-      border-radius: 18px;
-      padding: 14px;
-      box-shadow: 0 10px 24px rgba(12, 74, 110, 0.18);
-      overflow-x: auto;
-    }
-
-    .table-scroll {
-      overflow-x: auto;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 680px;
-      font-size: 13px;
-    }
-
-    th {
-      background: #0c4a6e;
-      color: #fff;
-      padding: 10px 10px;
-      text-align: left;
-      font-weight: 700;
-    }
-
-    th.fpd-th {
-      background: #9f1239;
-    }
-
-    th.fpd-th-blue {
-      background: #0369a1;
-    }
-
-    th.num, td.num { text-align: right; }
-    th.center, td.center { text-align: center; }
-
-    td {
-      padding: 8px 10px;
-      border-bottom: 1px solid #e0f2fe;
-      font-weight: 600;
-    }
-
-    tr:hover td { background: #f0f9ff; }
-    .pos { color: #15803d; font-weight: 800; }
-    .neg { color: #e11d2f; font-weight: 800; }
-
-    /* Highlight sel bernilai 0 berwarna merah */
-    td.zero-cell {
-      background: #fee2e2 !important;
-      color: #b91c1c !important;
-      font-weight: 800;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 3px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .badge-champion { background: #e11d2f; }
-    .badge-achieved { background: #16a34a; }
-    .badge-progress { background: #009fe3; }
-    .badge-unpaid { background: #e11d2f; }
-
-    .status-note {
-      margin-top: 10px;
-      font-size: 12px;
-      color: #0369a1;
-      text-align: right;
-      font-weight: 600;
-    }
-
-    @media (max-width: 1140px) {
-      .main-grid { grid-template-columns: 1fr; }
-      .tower-scene { max-width: 100%; height: 450px; }
-      .climber-node.left-side { right: calc(50% + 70px); }
-      .climber-node.right-side { left: calc(50% + 70px); }
-    }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kreditplus — Panjat Tebing CRO (Revenue)</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",Tahoma,Geneva,Verdana,sans-serif}
+body{min-height:100vh;background:linear-gradient(180deg,#0077b6 0%,#009fe3 48%,#e0f2fe 100%);color:#0f172a;padding:18px;overflow-x:hidden}
+.container{max-width:1420px;margin:0 auto}
+.topbar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.brand-box{display:flex;align-items:center;gap:14px;background:rgba(12,74,110,.94);border:2px solid #f5b817;border-radius:16px;padding:10px 18px;color:#fff;box-shadow:0 8px 20px rgba(12,74,110,.32)}
+.kp-logo-img-wrap{background:#fff;padding:6px 12px;border-radius:12px;flex-shrink:0}
+.kp-logo-svg{height:44px;width:auto;display:block}
+.brand-title{font-size:20px;font-weight:800;font-style:italic}
+.brand-title span{color:#fde047}
+.brand-sub{font-size:12px;color:#e0f2fe;font-weight:600}
+.header-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.date-box{background:rgba(12,74,110,.94);color:#fff;border:2px solid #f5b817;border-radius:14px;padding:10px 16px;font-weight:700;font-size:13px}
+.date-box span{color:#fde047}
+.sync-btn{background:#f5b817;color:#0c4a6e;border:2px solid #fff;border-radius:14px;padding:10px 14px;font-weight:800;font-size:13px;cursor:pointer}
+.sync-btn:hover{background:#fde047}
+.nav-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px;background:rgba(12,74,110,.88);padding:8px;border-radius:16px;border:2px solid rgba(245,184,23,.75)}
+.nav-btn{flex:1;min-width:170px;padding:11px 18px;border:2px solid transparent;border-radius:12px;background:rgba(255,255,255,.12);color:#e0f2fe;font-size:14px;font-weight:800;cursor:pointer}
+.nav-btn:hover{background:rgba(255,255,255,.24);color:#fff}
+.nav-btn.active{background:linear-gradient(180deg,#f5b817,#eab308);color:#0c4a6e;border-color:#fff}
+.nav-btn.active.fpd-tab{background:linear-gradient(180deg,#e11d2f,#be123c);color:#fff;border-color:#fde047}
+.view-section{display:none}
+.view-section.active{display:block}
+
+/* Dashboard */
+.main-grid{display:grid;grid-template-columns:275px 1fr 355px;gap:16px;align-items:start}
+.kpi-col{display:flex;flex-direction:column;gap:12px}
+.tagline{color:#fff;font-weight:900;font-style:italic;font-size:23px;line-height:1.15;text-shadow:0 3px 10px rgba(12,74,110,.65)}
+.tagline span{color:#fde047}
+.kpi-card{background:rgba(255,255,255,.97);border:2px solid #bae6fd;border-left:5px solid #009fe3;border-radius:16px;padding:13px 15px;display:flex;align-items:center;gap:12px;box-shadow:0 8px 18px rgba(12,74,110,.18)}
+.kpi-icon{font-size:26px}
+.kpi-label{font-size:11px;font-weight:700;color:#0369a1;text-transform:uppercase}
+.kpi-value{font-size:20px;font-weight:900;margin-top:2px}
+.val-blue{color:#0284c7}.val-green{color:#15803d}.val-red{color:#e11d2f}
+.progress-wrap{width:100%;height:10px;background:#e0f2fe;border-radius:999px;overflow:hidden;margin-top:6px}
+.progress-fill{height:100%;background:linear-gradient(90deg,#009fe3,#f5b817);transition:width .4s}
+
+.tower-stage{background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.2));border:2px solid rgba(255,255,255,.85);border-radius:22px;padding:16px 14px 0;box-shadow:0 12px 28px rgba(12,74,110,.24);overflow:hidden}
+.summit-banner{width:fit-content;margin:0 auto 10px;background:linear-gradient(180deg,#e11d2f,#9f1239);color:#fff;border:3px solid #f5b817;border-radius:16px;padding:6px 22px;text-align:center}
+.summit-banner .crown{font-size:18px;display:block}
+.summit-banner .pct{font-size:18px;font-weight:900;color:#fde047}
+.summit-banner .sub{font-size:10px;letter-spacing:1.2px;font-weight:800}
+
+/* Tebing */
+.cliff-scene{position:relative;height:480px;background:linear-gradient(180deg,#7c6f64 0%,#57493f 55%,#3b3028 100%);border:3px solid #f5b817;border-radius:16px;overflow-x:auto;overflow-y:hidden}
+.finish-line{position:sticky;left:0;top:0;z-index:5;text-align:center;background:linear-gradient(180deg,#fde047,#f5b817);color:#0c4a6e;font-weight:900;font-size:12px;padding:6px}
+.cliff-lanes{display:flex;height:calc(100% - 30px);min-width:max-content;padding:0 6px}
+.lane{position:relative;width:74px;height:100%;border-left:1px dashed rgba(255,255,255,.22)}
+.lane::before{content:"";position:absolute;left:50%;bottom:0;width:3px;height:var(--h);transform:translateX(-50%);background:repeating-linear-gradient(180deg,#fff 0 6px,#f5b817 6px 10px);transition:height 1s ease}
+.climber{position:absolute;left:50%;transform:translateX(-50%);bottom:var(--h);transition:bottom 1s ease;text-align:center;z-index:3;animation:pull 2.2s ease-in-out infinite}
+@keyframes pull{0%,100%{margin-bottom:0}50%{margin-bottom:5px}}
+.photo-wrap{width:54px;height:54px;border-radius:50%;margin:0 auto;border:3px solid #f5b817;background:#0284c7;overflow:hidden;box-shadow:0 4px 10px rgba(0,0,0,.45);flex-shrink:0}
+.photo-wrap img{width:100%;height:100%;object-fit:cover;display:block}
+.photo-wrap .initial{display:none;width:100%;height:100%;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:18px}
+.photo-wrap.sm{width:32px;height:32px;border-width:2px;margin:0}
+.photo-wrap.sm .initial{font-size:12px}
+.climber.done .photo-wrap{border-color:#16a34a;box-shadow:0 0 14px #fde047}
+.c-name{margin-top:3px;font-size:10px;font-weight:800;color:#fff;background:rgba(12,74,110,.9);border-radius:8px;padding:2px 5px;white-space:nowrap}
+.c-pct{font-size:10px;font-weight:900;color:#fde047;text-shadow:0 1px 2px #000}
+.rock{position:absolute;left:50%;top:-20px;font-size:18px;animation:rockFall 3.5s linear infinite;z-index:2}
+@keyframes rockFall{0%{transform:translate(-50%,-20px) rotate(0)}100%{transform:translate(-50%,480px) rotate(360deg)}}
+.cliff-note{text-align:center;font-size:12px;font-weight:800;color:#0c4a6e;padding:8px 0 10px}
+
+/* Ranking */
+.ranking-card{background:rgba(12,74,110,.94);border:2px solid #f5b817;border-radius:20px;padding:14px;color:#fff;box-shadow:0 10px 24px rgba(12,74,110,.3)}
+.ranking-title{text-align:center;font-size:17px;font-weight:800;font-style:italic;color:#fde047;margin-bottom:12px}
+.rank-list{display:flex;flex-direction:column;gap:8px;max-height:555px;overflow-y:auto;padding-right:4px}
+.rank-item{background:rgba(255,255,255,.14);border-radius:12px;padding:8px 10px}
+.rank-top{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
+.rank-name{flex:1;text-transform:uppercase}
+.rank-rev{font-size:13px;font-weight:900;color:#fde047}
+.rank-sub{font-size:11px;color:#e0f2fe;margin-top:2px}
+.mini-bar{width:100%;height:6px;background:rgba(255,255,255,.22);border-radius:999px;overflow:hidden;margin-top:5px}
+.mini-fill{height:100%;background:linear-gradient(90deg,#f5b817,#fde047)}
+
+/* Sheet views */
+.sheet-panel{background:rgba(255,255,255,.98);border:2px solid #bae6fd;border-radius:20px;padding:18px;box-shadow:0 12px 28px rgba(12,74,110,.22)}
+.sheet-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;margin-bottom:16px;border-bottom:2px solid #e0f2fe}
+.sheet-header h2{font-size:20px;font-weight:900;color:#0c4a6e}
+.sheet-header p{font-size:13px;color:#0369a1;font-weight:600;margin-top:2px}
+.sheet-link-btn{background:#009fe3;color:#fff;text-decoration:none;padding:9px 14px;border-radius:12px;font-size:12px;font-weight:800;border:2px solid #0c4a6e}
+.summary-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-bottom:18px}
+.mini-kpi{background:#f0f9ff;border:2px solid #bae6fd;border-left:5px solid #009fe3;border-radius:14px;padding:12px 14px}
+.mini-kpi.red-accent{background:#fff1f2;border-color:#fecdd3;border-left-color:#e11d2f}
+.mini-kpi .lbl{font-size:11px;font-weight:800;color:#0369a1;text-transform:uppercase}
+.mini-kpi.red-accent .lbl{color:#be123c}
+.mini-kpi .val{font-size:20px;font-weight:900;color:#0c4a6e;margin-top:3px}
+.mini-kpi.red-accent .val{color:#e11d2f}
+.fpd-block{margin-top:16px;background:#fff;border:2px solid #e0f2fe;border-radius:16px;padding:14px}
+.fpd-block-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.fpd-block-title{font-size:15px;font-weight:900;color:#0c4a6e}
+.fpd-block-sub{font-size:12px;color:#0369a1;font-weight:600}
+.filter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#fff1f2;border:2px solid #fecdd3;border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.filter-bar label{font-size:12px;font-weight:800;color:#9f1239}
+.filter-input,.filter-select{padding:8px 12px;border:2px solid #fda4af;border-radius:10px;font-size:13px;font-weight:700;background:#fff;outline:none;min-width:220px}
+.filter-reset-btn{padding:8px 12px;border-radius:10px;border:2px solid #9f1239;background:#ffe4e6;color:#9f1239;font-size:12px;font-weight:800;cursor:pointer}
+.filter-count{margin-left:auto;font-size:12px;font-weight:800;color:#9f1239}
+
+/* Tables */
+.table-section{margin-top:18px;background:rgba(255,255,255,.98);border:2px solid #bae6fd;border-radius:18px;padding:14px;overflow-x:auto}
+.table-scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:680px;font-size:13px}
+th{background:#0c4a6e;color:#fff;padding:10px;text-align:left;font-weight:700}
+th.fpd-th{background:#9f1239}
+th.fpd-th-blue{background:#0369a1}
+th.num,td.num{text-align:right}
+th.center,td.center{text-align:center}
+td{padding:8px 10px;border-bottom:1px solid #e0f2fe;font-weight:600}
+tr:hover td{background:#f0f9ff}
+.pos{color:#15803d;font-weight:800}
+.neg{color:#e11d2f;font-weight:800}
+td.zero-cell{background:#fee2e2!important;color:#b91c1c!important;font-weight:800}
+.badge{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;color:#fff}
+.badge-champion{background:#e11d2f}.badge-achieved{background:#16a34a}.badge-progress{background:#009fe3}.badge-unpaid{background:#e11d2f}
+.status-note{margin-top:10px;font-size:12px;color:#0369a1;text-align:right;font-weight:600}
+@media(max-width:1140px){.main-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="topbar">
-      <div class="brand-box">
-        <!-- Logo Kreditplus PT. KB Finansia Multi Finance -->
-        <div class="kp-logo-img-wrap">
-          <svg class="kp-logo-svg" viewBox="0 0 360 115" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="kreditplus PT. KB Finansia Multi Finance">
-            <text x="4" y="66" fill="#009fe3" font-family="Arial Black, Segoe UI, sans-serif" font-weight="900" font-size="64" letter-spacing="-2">kredit</text>
-            <text x="195" y="66" fill="#e11d2f" font-family="Trebuchet MS, Segoe UI, sans-serif" font-weight="700" font-style="italic" font-size="62" letter-spacing="-2">plus</text>
-            <circle cx="332" cy="18" r="8" fill="#e11d2f"/>
-            <circle cx="344" cy="34" r="8" fill="#e11d2f"/>
-            <circle cx="326" cy="44" r="8" fill="#e11d2f"/>
-            <path d="M12 88 L36 106 M34 86 L12 108 M24 84 L24 110" stroke="#f5b817" stroke-width="4" stroke-linecap="round"/>
-            <path d="M36 86 V108 M36 99 C43 94, 51 96, 50 103 C49 109, 41 110, 36 107" fill="none" stroke="#f5b817" stroke-width="3.5" stroke-linecap="round"/>
-            <text x="60" y="105" fill="#1e1b18" font-family="Arial, Segoe UI, sans-serif" font-weight="800" font-size="16.5" letter-spacing="0.4">PT. KB FINANSIA MULTI FINANCE</text>
-          </svg>
-        </div>
+<div class="container">
+  <div class="topbar">
+    <div class="brand-box">
+      <div class="kp-logo-img-wrap">
+        <svg class="kp-logo-svg" viewBox="0 0 360 115" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="kreditplus">
+          <text x="4" y="66" fill="#009fe3" font-family="Arial Black, Segoe UI, sans-serif" font-weight="900" font-size="64" letter-spacing="-2">kredit</text>
+          <text x="195" y="66" fill="#e11d2f" font-family="Trebuchet MS, Segoe UI, sans-serif" font-weight="700" font-style="italic" font-size="62" letter-spacing="-2">plus</text>
+          <circle cx="332" cy="18" r="8" fill="#e11d2f"/><circle cx="344" cy="34" r="8" fill="#e11d2f"/><circle cx="326" cy="44" r="8" fill="#e11d2f"/>
+          <text x="8" y="105" fill="#1e1b18" font-family="Arial, Segoe UI, sans-serif" font-weight="800" font-size="16.5" letter-spacing="0.4">PT. KB FINANSIA MULTI FINANCE</text>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title">Panjat Tebing <span>CRO</span></div>
+        <div class="brand-sub" id="sub-branch">Sebulu + SMD Kota • PT. KB Finansia Multi Finance</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <div class="date-box">🗓️ <span id="live-date">Memuat tanggal...</span></div>
+      <button class="sync-btn" id="btn-sync" type="button" onclick="syncAllSheets(true)">🔄 Sync Semua Sheet</button>
+    </div>
+  </div>
 
-        <div>
-          <div class="brand-title">Sales Performance <span>Dashboard</span></div>
-          <div class="brand-sub" id="sub-branch">Sebulu + SMD Kota • PT. KB Finansia Multi Finance</div>
-        </div>
+  <div class="nav-tabs">
+    <button class="nav-btn active" id="tab-btn-dashboard" type="button" onclick="switchMenu('dashboard')">🧗 Tebing & Ranking</button>
+    <button class="nav-btn" id="tab-btn-apply" type="button" onclick="switchMenu('apply')">💳 APPLY LIMIT</button>
+    <button class="nav-btn fpd-tab" id="tab-btn-fpd" type="button" onclick="switchMenu('fpd')">⚠️ FPD</button>
+  </div>
+
+  <!-- MENU 1: TEBING & RANKING -->
+  <div id="view-dashboard" class="view-section active">
+    <div class="main-grid">
+      <div class="kpi-col">
+        <div class="tagline">Climb Higher,<br /><span>Reach Your Target!</span></div>
+        <div class="kpi-card"><div class="kpi-icon">🎯</div><div><div class="kpi-label">Target Tim</div><div class="kpi-value val-blue" id="kpi-target">1.000.000.000</div></div></div>
+        <div class="kpi-card"><div class="kpi-icon">💰</div><div><div class="kpi-label">Actual Revenue Tim</div><div class="kpi-value val-green" id="kpi-actual">754.686.910</div></div></div>
+        <div class="kpi-card"><div class="kpi-icon">❗</div><div><div class="kpi-label">GAP</div><div class="kpi-value val-red" id="kpi-gap">-245.313.090</div></div></div>
+        <div class="kpi-card"><div class="kpi-icon">🏅</div><div style="width:100%"><div class="kpi-label">Achievement Tim</div><div class="kpi-value val-blue" id="kpi-ach">75%</div><div class="progress-wrap"><div class="progress-fill" id="kpi-bar" style="width:75%"></div></div></div></div>
+        <div class="kpi-card"><div class="kpi-icon">🧗</div><div><div class="kpi-label">CRO Capai 100%</div><div class="kpi-value val-green" id="kpi-done">0 CRO</div></div></div>
       </div>
 
-      <div class="header-actions">
-        <div class="date-box">🗓️ <span id="live-date">Memuat tanggal...</span></div>
-        <button class="sync-btn" id="btn-sync" type="button" onclick="syncAllSheets(true)">🔄 Sync Semua Sheet</button>
+      <div class="tower-stage">
+        <div class="summit-banner">
+          <span class="crown">👑</span>
+          <div class="pct" id="top-rev-banner">TOP REVENUE</div>
+          <div class="sub">PANJAT TEBING CRO</div>
+        </div>
+        <div class="cliff-scene">
+          <div class="finish-line">🪙 💵 💰 HADIAH CAPAIAN 100% ✨</div>
+          <div class="cliff-lanes" id="cliff-lanes"></div>
+        </div>
+        <div class="cliff-note">🪨 Awas batu jatuh dan es licin. Hindari rintangan!</div>
+      </div>
+
+      <div class="ranking-card">
+        <div class="ranking-title">🏆 Papan Peringkat (Revenue)</div>
+        <div class="rank-list" id="ranking-list"></div>
       </div>
     </div>
 
-    <!-- Menu Navigasi 3 Tab -->
-    <div class="nav-tabs" role="tablist">
-      <button class="nav-btn active" id="tab-btn-dashboard" type="button" onclick="switchMenu('dashboard')">
-        📊 Sales Dashboard
-      </button>
-      <button class="nav-btn" id="tab-btn-apply" type="button" onclick="switchMenu('apply')">
-        💳 APPLY LIMIT
-      </button>
-      <button class="nav-btn fpd-tab" id="tab-btn-fpd" type="button" onclick="switchMenu('fpd')">
-        ⚠️ FPD
-      </button>
+    <div class="table-section">
+      <table>
+        <thead><tr><th class="center">No</th><th>Marketing</th><th class="num">Target</th><th class="num">Actual (Revenue)</th><th class="num">GAP</th><th class="center">Achievement</th><th class="center">Status</th></tr></thead>
+        <tbody id="sales-table-body"></tbody>
+      </table>
     </div>
+  </div>
 
-    <!-- ========================================================= -->
-    <!-- MENU 1: SALES DASHBOARD                                   -->
-    <!-- ========================================================= -->
-    <div id="view-dashboard" class="view-section active">
-      <div class="main-grid">
-        <!-- Kiri: KPI Tim -->
-        <div class="kpi-col">
-          <div class="tagline">Climb Higher,<br /><span>Reach Your Target!</span></div>
-
-          <div class="kpi-card">
-            <div class="kpi-icon">🎯</div>
-            <div>
-              <div class="kpi-label">Target Tim</div>
-              <div class="kpi-value val-blue" id="kpi-target">1.000.000.000</div>
-            </div>
-          </div>
-
-          <div class="kpi-card">
-            <div class="kpi-icon">💰</div>
-            <div>
-              <div class="kpi-label">Actual Revenue Tim</div>
-              <div class="kpi-value val-green" id="kpi-actual">754.686.910</div>
-            </div>
-          </div>
-
-          <div class="kpi-card">
-            <div class="kpi-icon">❗</div>
-            <div>
-              <div class="kpi-label">GAP</div>
-              <div class="kpi-value val-red" id="kpi-gap">-245.313.090</div>
-            </div>
-          </div>
-
-          <div class="kpi-card">
-            <div class="kpi-icon">🏅</div>
-            <div style="width: 100%;">
-              <div class="kpi-label">Achievement Tim</div>
-              <div class="kpi-value val-blue" id="kpi-ach">75%</div>
-              <div class="progress-wrap">
-                <div class="progress-fill" id="kpi-bar" style="width: 75%;"></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tengah: Menara Pendakian -->
-        <div class="tower-stage">
-          <div class="summit-banner">
-            <span class="crown">👑</span>
-            <div class="pct" id="top-rev-banner">TOP REVENUE</div>
-            <div class="sub">RACE TO THE SUMMIT</div>
-          </div>
-
-          <div class="tower-scene" id="tower-scene">
-            <div class="tower-body" id="tower-windows"></div>
-            <div id="climbers-layer"></div>
-          </div>
-
-          <div class="ground-base">
-            <div class="ground-title">🔥 Basecamp — Bersiap Menyusul ke Puncak</div>
-            <div class="waiting-row" id="waiting-layer"></div>
-          </div>
-        </div>
-
-        <!-- Kanan: Ranking Top Sales -->
-        <div class="ranking-card">
-          <div class="ranking-title">🏆 Ranking Top Sales (Revenue)</div>
-          <div class="rank-list" id="ranking-list"></div>
-        </div>
+  <!-- MENU 2: APPLY LIMIT -->
+  <div id="view-apply" class="view-section">
+    <div class="sheet-panel">
+      <div class="sheet-header">
+        <div><h2>💳 Monitoring APPLY LIMIT</h2><p>Data per tanggal (1–31) dari tab <strong>APPLY LIMIT</strong> • Nilai <strong>0</strong> ditandai merah</p></div>
+        <a class="sheet-link-btn" href="https://docs.google.com/spreadsheets/d/16wUPirwl-UZfr-ao167vxDehFVEcaAyMOqZi4sKwXSk/edit?gid=969501631#gid=969501631" target="_blank" rel="noopener">↗ Buka Sheet APPLY LIMIT</a>
       </div>
-
-      <!-- Bawah: Tabel Detail Marketing -->
-      <div class="table-section">
+      <div class="summary-strip">
+        <div class="mini-kpi"><div class="lbl">Total Baris Data</div><div class="val" id="apply-total-rows">Memuat...</div></div>
+        <div class="mini-kpi"><div class="lbl">Area / Tim</div><div class="val" id="apply-team-name">SEBULU + SMD KOTA</div></div>
+      </div>
+      <div class="table-scroll">
         <table>
-          <thead>
-            <tr>
-              <th class="center">No</th>
-              <th>Marketing</th>
-              <th class="num">Target</th>
-              <th class="num">Actual (Revenue)</th>
-              <th class="num">GAP</th>
-              <th class="center">Achievement</th>
-              <th class="center">Status</th>
-            </tr>
-          </thead>
-          <tbody id="sales-table-body"></tbody>
+          <thead id="apply-thead"><tr><th class="center">No</th><th>Marketing</th><th class="center">TOTAL</th></tr></thead>
+          <tbody id="apply-tbody"><tr><td colspan="3" class="center">Memuat data APPLY LIMIT dari Google Sheets...</td></tr></tbody>
         </table>
       </div>
     </div>
+  </div>
 
-    <!-- ========================================================= -->
-    <!-- MENU 2: APPLY LIMIT (GID: 969501631)                      -->
-    <!-- ========================================================= -->
-    <div id="view-apply" class="view-section">
-      <div class="sheet-panel">
-        <div class="sheet-header">
-          <div>
-            <h2>💳 Monitoring APPLY LIMIT</h2>
-            <p>Data per tanggal (1–31) langsung dari tab <strong>APPLY LIMIT</strong> • Nilai <strong>0</strong> ditandai warna merah</p>
-          </div>
-          <a class="sheet-link-btn" href="https://docs.google.com/spreadsheets/d/16wUPirwl-UZfr-ao167vxDehFVEcaAyMOqZi4sKwXSk/edit?gid=969501631#gid=969501631" target="_blank" rel="noopener">
-            ↗ Buka Sheet APPLY LIMIT
-          </a>
+  <!-- MENU 3: FPD -->
+  <div id="view-fpd" class="view-section">
+    <div class="sheet-panel">
+      <div class="sheet-header">
+        <div><h2>⚠️ Monitoring FPD & Konsumen Belum Bayar</h2><p>Tabel atas dari <code>gid=1844613568</code> • Tabel bawah dari sheet FPD • Filter CRO hanya pada tabel bawah</p></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <a class="sheet-link-btn" href="https://docs.google.com/spreadsheets/d/16wUPirwl-UZfr-ao167vxDehFVEcaAyMOqZi4sKwXSk/edit?gid=1844613568#gid=1844613568" target="_blank" rel="noopener">↗ Buka Sheet Tabel Atas</a>
+          <a class="sheet-link-btn" style="background:#e11d2f;border-color:#9f1239" href="https://docs.google.com/spreadsheets/d/16wUPirwl-UZfr-ao167vxDehFVEcaAyMOqZi4sKwXSk/edit?gid=1807930584#gid=1807930584" target="_blank" rel="noopener">↗ Buka Sheet FPD</a>
         </div>
+      </div>
+      <div class="summary-strip">
+        <div class="mini-kpi red-accent"><div class="lbl">Total Count of LOAN (FPD)</div><div class="val" id="fpd-total-loan">-</div></div>
+        <div class="mini-kpi"><div class="lbl">Jumlah CRO Terdata</div><div class="val" id="fpd-total-cro">-</div></div>
+        <div class="mini-kpi red-accent"><div class="lbl">Beban FPD Tertinggi</div><div class="val" id="fpd-top-cro">-</div></div>
+      </div>
 
-        <div class="summary-strip" id="apply-summary-strip">
-          <div class="mini-kpi">
-            <div class="lbl">Total Baris Data</div>
-            <div class="val" id="apply-total-rows">Memuat...</div>
-          </div>
-          <div class="mini-kpi">
-            <div class="lbl">Area / Tim</div>
-            <div class="val" id="apply-team-name">SEBULU + SMD KOTA</div>
-          </div>
-        </div>
-
+      <div class="fpd-block">
+        <div class="fpd-block-header"><div class="fpd-block-title">📋 Tabel Atas — Data Sheet (gid=1844613568)</div><div class="fpd-block-sub">Tampil penuh tanpa filter</div></div>
         <div class="table-scroll">
           <table>
-            <thead id="apply-thead">
-              <tr>
-                <th class="center">No</th>
-                <th>Marketing</th>
-                <th class="center">TOTAL</th>
-              </tr>
-            </thead>
-            <tbody id="apply-tbody">
-              <tr><td colspan="3" class="center">Memuat data APPLY LIMIT dari Google Sheets...</td></tr>
-            </tbody>
+            <thead id="fpd-top-thead"><tr><th class="center fpd-th-blue">No</th><th class="fpd-th-blue">Data</th></tr></thead>
+            <tbody id="fpd-top-tbody"><tr><td colspan="2" class="center">Memuat tabel atas...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="fpd-block" style="border-color:#fecdd3">
+        <div class="fpd-block-header"><div class="fpd-block-title" style="color:#9f1239">🔎 Tabel Bawah — Konsumen FPD Belum Bayar (Per CRO)</div><div class="fpd-block-sub" style="color:#be123c">Ketik atau pilih nama CRO</div></div>
+        <div class="filter-bar">
+          <label for="fpd-cro-search">Cari / Filter Nama CRO:</label>
+          <input type="text" id="fpd-cro-search" class="filter-input" placeholder="Ketik nama CRO..." oninput="applyFPDBottomFilter()" />
+          <select id="fpd-cro-select" class="filter-select" onchange="onSelectCROFilter()"><option value="">-- Semua Nama CRO --</option></select>
+          <button type="button" class="filter-reset-btn" onclick="resetFPDBottomFilter()">Reset Filter</button>
+          <span class="filter-count" id="fpd-bottom-count">Menampilkan 0 data</span>
+        </div>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th class="center fpd-th">No</th><th class="fpd-th">Nama CRO</th><th class="fpd-th">Konsumen / Keterangan</th><th class="num fpd-th">Count of LOAN</th><th class="center fpd-th">%</th><th class="center fpd-th">Target Minimal / Sisa</th><th class="center fpd-th">Status Bayar</th></tr></thead>
+            <tbody id="fpd-bottom-tbody"><tr><td colspan="7" class="center">Memuat tabel bawah FPD...</td></tr></tbody>
           </table>
         </div>
       </div>
     </div>
-
-    <!-- ========================================================= -->
-    <!-- MENU 3: FPD (ATAS: GID 1844613568 | BAWAH: GID 1807930584) -->
-    <!-- ========================================================= -->
-    <div id="view-fpd" class="view-section">
-      <div class="sheet-panel">
-        <div class="sheet-header">
-          <div>
-            <h2>⚠️ Monitoring FPD & Konsumen Belum Bayar</h2>
-            <p>Tabel atas dari sheet <code>gid=1844613568</code> • Tabel bawah dari sheet FPD • Filter nama CRO aktif hanya pada tabel bawah</p>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <a class="sheet-link-btn" href="https://docs.google.com/spreadsheets/d/16wUPirwl-UZfr-ao167vxDehFVEcaAyMOqZi4sKwXSk/edit?gid=1844613568#gid=1844613568" target="_blank" rel="noopener">
-              ↗ Buka Sheet Tabel Atas (1844613568)
-            </a>
-            <a class="sheet-link-btn" style="background:#e11d2f; border-color:#9f1239;" href="https://docs.google.com/spreadsheets/d/16wUPirwl-UZfr-ao167vxDehFVEcaAyMOqZi4sKwXSk/edit?gid=1807930584#gid=1807930584" target="_blank" rel="noopener">
-              ↗ Buka Sheet FPD
-            </a>
-          </div>
-        </div>
-
-        <div class="summary-strip" id="fpd-summary-strip">
-          <div class="mini-kpi red-accent">
-            <div class="lbl">Total Count of LOAN (FPD)</div>
-            <div class="val" id="fpd-total-loan">-</div>
-          </div>
-          <div class="mini-kpi">
-            <div class="lbl">Jumlah CRO Terdata</div>
-            <div class="val" id="fpd-total-cro">-</div>
-          </div>
-          <div class="mini-kpi red-accent">
-            <div class="lbl">Beban FPD Tertinggi</div>
-            <div class="val" id="fpd-top-cro">-</div>
-          </div>
-        </div>
-
-        <!-- TABEL ATAS: Dari gid=1844613568 (Tidak terpengaruh filter tabel bawah) -->
-        <div class="fpd-block">
-          <div class="fpd-block-header">
-            <div class="fpd-block-title">📋 Tabel Atas — Data Sheet (gid=1844613568)</div>
-            <div class="fpd-block-sub">Seluruh data dari sheet tujuan tampil penuh tanpa filter bawah</div>
-          </div>
-          <div class="table-scroll">
-            <table>
-              <thead id="fpd-top-thead">
-                <tr>
-                  <th class="center fpd-th-blue">No</th>
-                  <th class="fpd-th-blue">Data</th>
-                </tr>
-              </thead>
-              <tbody id="fpd-top-tbody">
-                <tr><td colspan="2" class="center">Memuat tabel atas dari sheet (gid=1844613568)...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- TABEL BAWAH: Daftar Konsumen FPD Belum Bayar (Hanya tabel ini yang difilter) -->
-        <div class="fpd-block" style="border-color:#fecdd3;">
-          <div class="fpd-block-header">
-            <div class="fpd-block-title" style="color:#9f1239;">🔎 Tabel Bawah — Konsumen FPD Belum Bayar (Per CRO)</div>
-            <div class="fpd-block-sub" style="color:#be123c;">Ketik atau pilih nama CRO untuk mencari konsumen FPD yang belum bayar</div>
-          </div>
-
-          <div class="filter-bar">
-            <label for="fpd-cro-search">Cari / Filter Nama CRO:</label>
-            <input
-              type="text"
-              id="fpd-cro-search"
-              class="filter-input"
-              placeholder="Ketik nama CRO..."
-              oninput="applyFPDBottomFilter()"
-            />
-            <select id="fpd-cro-select" class="filter-select" onchange="onSelectCROFilter()">
-              <option value="">-- Semua Nama CRO --</option>
-            </select>
-            <button type="button" class="filter-reset-btn" onclick="resetFPDBottomFilter()">Reset Filter</button>
-            <span class="filter-count" id="fpd-bottom-count">Menampilkan 0 data</span>
-          </div>
-
-          <div class="table-scroll">
-            <table>
-              <thead id="fpd-bottom-thead">
-                <tr>
-                  <th class="center fpd-th">No</th>
-                  <th class="fpd-th">Nama CRO</th>
-                  <th class="fpd-th">Konsumen / Keterangan</th>
-                  <th class="num fpd-th">Count of LOAN</th>
-                  <th class="center fpd-th">%</th>
-                  <th class="center fpd-th">Target Minimal / Sisa</th>
-                  <th class="center fpd-th">Status Bayar</th>
-                </tr>
-              </thead>
-              <tbody id="fpd-bottom-tbody">
-                <tr><td colspan="7" class="center">Memuat tabel bawah FPD...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="status-note" id="data-source-note">Sumber data: Memuat dari Google Sheets...</div>
   </div>
 
-  <script>
-    function switchMenu(tabName) {
-      document.querySelectorAll(".view-section").forEach(el => el.classList.remove("active"));
-      document.querySelectorAll(".nav-btn").forEach(btn => btn.classList.remove("active"));
+  <div class="status-note" id="data-source-note">Sumber data: Memuat dari Google Sheets...</div>
+</div>
 
-      document.getElementById("view-" + tabName).classList.add("active");
-      document.getElementById("tab-btn-" + tabName).classList.add("active");
+<script>
+/* ===== FOTO CRO =====
+   Nama di kiri harus SAMA PERSIS dengan nama di Google Sheet (huruf besar).
+   Nama file di kanan harus sama persis dengan file di folder "foto/" (huruf besar-kecil dibedakan). */
+const PHOTOS = {
+  "AFRILYA TASYA": "foto/afrilya.jpg",
+  "DIAN NURANI PUTRI ANDIKA": "foto/dian.jpg",
+  "YULI MAHARANI": "foto/yuli.jpg",
+  "KARTIKA": "foto/kartika.jpg",
+  "PUTRI AMELLIA": "foto/putri.jpg",
+  "ROSADI": "foto/rosadi.jpg",
+  "LILIK KUMALA DEWI": "foto/lilik.jpg",
+  "LISA APRILIA": "foto/lisa.jpg",
+  "YENDINA GIRSANG": "foto/yendina.jpg",
+  "MUHAMMAD ADI PRATAMA": "foto/adi.jpg",
+  "JENSI NORIN KARAPA": "foto/jensi.jpg",
+  "DAYANG APRILLITA": "foto/dayang.jpg",
+  "YULYA ISMAWATI": "foto/yulya.jpg"
+};
+
+function switchMenu(tab) {
+  document.querySelectorAll(".view-section").forEach(el => el.classList.remove("active"));
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+  document.getElementById("view-" + tab).classList.add("active");
+  document.getElementById("tab-btn-" + tab).classList.add("active");
+}
+
+document.getElementById("live-date").textContent = new Date().toLocaleDateString("id-ID", {weekday:"long",day:"numeric",month:"long",year:"numeric"});
+
+let currentSummary = {teamName:"SEBULU + SMD KOTA", target:1000000000, actual:754686910, gap:-245313090, achievement:75};
+let currentSales = [
+  {no:1,name:"AFRILYA TASYA",target:30000000,actual:200000000,gap:170000000,ach:667},
+  {no:2,name:"DIAN NURANI PUTRI ANDIKA",target:100000000,actual:101968979,gap:1968979,ach:102},
+  {no:3,name:"YULI MAHARANI",target:125000000,actual:87785341,gap:-37214659,ach:70},
+  {no:4,name:"KARTIKA",target:30000000,actual:64382963,gap:34382963,ach:215},
+  {no:5,name:"PUTRI AMELLIA",target:75000000,actual:51715279,gap:-23284721,ach:69},
+  {no:6,name:"ROSADI",target:150000000,actual:51606688,gap:-98393312,ach:34},
+  {no:7,name:"LILIK KUMALA DEWI",target:150000000,actual:50761167,gap:-99238833,ach:34},
+  {no:8,name:"LISA APRILIA",target:50000000,actual:38560020,gap:-11439980,ach:77},
+  {no:9,name:"YENDINA GIRSANG",target:100000000,actual:38114485,gap:-61885515,ach:38},
+  {no:10,name:"MUHAMMAD ADI PRATAMA",target:30000000,actual:22000138,gap:-7999862,ach:73},
+  {no:11,name:"JENSI NORIN KARAPA",target:30000000,actual:18313787,gap:-11686213,ach:61},
+  {no:12,name:"DAYANG APRILLITA",target:50000000,actual:18000000,gap:-32000000,ach:36},
+  {no:13,name:"YULYA ISMAWATI",target:30000000,actual:11478062,gap:-18521938,ach:38}
+];
+let fpdBottomRecords = [];
+
+function formatID(n){return Number(n||0).toLocaleString("id-ID")}
+function formatShortRupiah(num){
+  const n = Number(num||0);
+  if(n>=1e9) return "Rp "+(n/1e9).toFixed(2).replace(".",",")+" M";
+  if(n>=1e6) return "Rp "+(n/1e6).toFixed(1).replace(".",",")+" Jt";
+  return "Rp "+formatID(n);
+}
+function getStatusBadge(a){
+  if(a>=200) return '<span class="badge badge-champion">👑 Champion</span>';
+  if(a>=100) return '<span class="badge badge-achieved">Achieved</span>';
+  return '<span class="badge badge-progress">On Progress</span>';
+}
+
+function photoHTML(name, cls){
+  const src = PHOTOS[name] || "";
+  const ini = name.split(" ").slice(0,2).map(w=>w[0]).join("");
+  return `<div class="photo-wrap ${cls||""}">${src ? `<img src="${src}" alt="${name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">` : ""}<div class="initial"${src ? "" : ' style="display:flex"'}>${ini}</div></div>`;
+}
+
+function renderCliff(list){
+  const lanes = document.getElementById("cliff-lanes");
+  lanes.innerHTML = "";
+  const SCENE = 350; // tinggi lintasan efektif (px)
+  list.forEach((p,i)=>{
+    const ratio = Math.min(Math.max(p.ach,0),100)/100; // 100% = puncak
+    const lane = document.createElement("div");
+    lane.className = "lane";
+    lane.style.setProperty("--h", Math.round(ratio*SCENE)+"px");
+    const short = p.name.split(" ").slice(0,2).join(" ");
+    lane.innerHTML = `
+      ${i%3===0 ? `<span class="rock" style="animation-delay:${(i*0.7)%3}s">🪨</span>` : ""}
+      ${i%4===1 ? `<span class="rock" style="animation-delay:${(i*0.5)%3}s">🧊</span>` : ""}
+      <div class="climber ${p.ach>=100?"done":""}">
+        ${p.ach>=100 ? "💰" : ""}
+        ${photoHTML(p.name)}
+        <div class="c-name">${short}</div>
+        <div class="c-pct">${p.ach}%</div>
+      </div>`;
+    lanes.appendChild(lane);
+  });
+}
+
+function renderDashboard(){
+  document.getElementById("kpi-target").textContent = formatID(currentSummary.target);
+  document.getElementById("kpi-actual").textContent = formatID(currentSummary.actual);
+  document.getElementById("kpi-gap").textContent = formatID(currentSummary.gap);
+  document.getElementById("kpi-ach").textContent = currentSummary.achievement+"%";
+  document.getElementById("kpi-bar").style.width = Math.min(Math.max(currentSummary.achievement,0),100)+"%";
+  document.getElementById("kpi-done").textContent = currentSales.filter(s=>s.ach>=100).length+" CRO";
+
+  const sorted = [...currentSales].sort((a,b)=>b.actual-a.actual);
+  const maxRev = Math.max(...sorted.map(d=>d.actual),1);
+  if(sorted.length) document.getElementById("top-rev-banner").textContent = formatShortRupiah(sorted[0].actual);
+
+  const rankEl = document.getElementById("ranking-list");
+  rankEl.innerHTML = "";
+  sorted.forEach((item,idx)=>{
+    const w = Math.min(Math.round(item.actual/maxRev*100),100);
+    const medal = idx===0?"🥇 ":idx===1?"🥈 ":idx===2?"🥉 ":`${idx+1}. `;
+    const div = document.createElement("div");
+    div.className = "rank-item";
+    div.innerHTML = `
+      <div class="rank-top">${photoHTML(item.name,"sm")}<span class="rank-name">${medal}${item.name}</span><span class="rank-rev">${formatShortRupiah(item.actual)}</span></div>
+      <div class="rank-sub">Revenue: ${formatID(item.actual)} • Ach: ${item.ach}%</div>
+      <div class="mini-bar"><div class="mini-fill" style="width:${w}%"></div></div>`;
+    rankEl.appendChild(div);
+  });
+
+  renderCliff(sorted);
+
+  const tb = document.getElementById("sales-table-body");
+  tb.innerHTML = "";
+  sorted.forEach((item,i)=>{
+    const g = item.gap>=0?"pos":"neg";
+    const tr = document.createElement("tr");
+    tr.innerHTML = `<td class="center">${i+1}</td><td>${item.name}</td><td class="num">${formatID(item.target)}</td><td class="num ${g}">${formatID(item.actual)}</td><td class="num ${g}">${formatID(item.gap)}</td><td class="center">${item.ach}%</td><td class="center">${getStatusBadge(item.ach)}</td>`;
+    tb.appendChild(tr);
+  });
+}
+
+function parseCSVLine(line){
+  const res=[]; let cur=""; let q=false;
+  for(let i=0;i<line.length;i++){
+    const ch=line[i];
+    if(ch==='"') q=!q;
+    else if(ch===","&&!q){res.push(cur.trim());cur=""}
+    else cur+=ch;
+  }
+  res.push(cur.trim());
+  return res;
+}
+
+function cleanNumber(val){
+  if(typeof val==="number") return Math.round(val);
+  if(!val) return 0;
+  const c = String(val).replace(/,/g,"").replace(/%/g,"").replace(/Rp/gi,"").replace(/\s+/g,"").trim();
+  if(!c||c==="-") return 0;
+  return Math.round(parseFloat(c))||0;
+}
+
+function applyDashboardRows(rows){
+  const parsed=[]; let seq=1;
+  for(const row of rows){
+    if(!row||row.length<5) continue;
+    const colA=String(row[0]||"").trim(), colB=String(row[1]||"").trim();
+    const upA=colA.toUpperCase(), upB=colB.toUpperCase();
+    if(upA==="MARKETING"||upB==="BULANAN"||upA==="NO") continue;
+
+    if(upA.includes("SEBULU + SMD KOTA")){
+      const t=cleanNumber(row[1]), a=cleanNumber(row[2]), g=cleanNumber(row[3]), p=cleanNumber(row[4]);
+      currentSummary={teamName:colA,target:t,actual:a,gap:g,achievement:p||(t>0?Math.round(a/t*100):0)};
+      document.getElementById("sub-branch").textContent=`${colA} • PT. KB Finansia Multi Finance`;
+      continue;
     }
-
-    function renderLiveDate() {
-      const now = new Date();
-      const formatted = now.toLocaleDateString("id-ID", {
-        weekday: "long",
-        day: "numeric",
-        month: "long",
-        year: "numeric"
-      });
-      document.getElementById("live-date").textContent = formatted;
+    if(colA.length>1 && isNaN(Number(colA)) && /[A-Z]/i.test(colA)){
+      const t=cleanNumber(row[1]), a=cleanNumber(row[2]), g=cleanNumber(row[3]), ac=cleanNumber(row[4]);
+      if(t>0||a>0){
+        parsed.push({no:seq++,name:colA,target:t,actual:a,gap:g,ach:ac||(t>0?Math.round(a/t*100):0)});
+        continue;
+      }
     }
-    renderLiveDate();
+    const noVal=parseInt(colA,10);
+    if(!isNaN(noVal)&&noVal>0&&colB.length>1){
+      parsed.push({no:noVal,name:colB,target:cleanNumber(row[2]),actual:cleanNumber(row[3]),gap:cleanNumber(row[4]),ach:cleanNumber(row[5])});
+    }
+  }
+  if(parsed.length>0){currentSales=parsed;renderDashboard();return true}
+  return false;
+}
 
-    let currentSummary = {
-      teamName: "SEBULU + SMD KOTA",
-      target: 1000000000,
-      actual: 754686910,
-      gap: -245313090,
-      achievement: 75
+function trimEmptyTrailingCols(rows){
+  let maxCol=0;
+  rows.forEach(r=>{
+    for(let c=r.length-1;c>=0;c--){
+      if(String(r[c]||"").trim()!==""){ if(c+1>maxCol) maxCol=c+1; break; }
+    }
+  });
+  return rows.map(r=>r.slice(0,maxCol)).filter(r=>r.some(c=>String(c||"").trim()!==""));
+}
+
+function renderApplyLimitRows(rawRows){
+  const rows=trimEmptyTrailingCols(rawRows);
+  if(!rows.length) return false;
+  let hIdx=rows.findIndex(r=>r.some(c=>String(c||"").trim()==="1")&&r.some(c=>String(c||"").trim()==="2"));
+  if(hIdx===-1) hIdx=rows.findIndex(r=>r.some(c=>String(c||"").toUpperCase().includes("MARKETING")));
+  if(hIdx===-1) hIdx=0;
+
+  const src=rows[hIdx];
+  const totalCols=Math.max(src.length,33);
+  const heads=[];
+  for(let c=0;c<totalCols;c++){
+    if(c===0) heads.push("Marketing");
+    else if(c===1) heads.push("TOTAL");
+    else { const h=String(src[c]||"").trim(); heads.push(/^\d{1,2}$/.test(h)?h:String(c-1)); }
+  }
+
+  document.getElementById("apply-thead").innerHTML=`<tr><th class="center">No</th>${heads.map((h,i)=>`<th class="${i>0?"center":""}">${h}</th>`).join("")}</tr>`;
+  const tbody=document.getElementById("apply-tbody");
+  tbody.innerHTML="";
+  let count=0;
+
+  for(let i=hIdx+1;i<rows.length;i++){
+    const r=rows[i];
+    const first=String(r[0]||"").trim();
+    if(!first||first.toUpperCase()==="MARKETING"||first.toUpperCase()==="TANGGAL") continue;
+    const isTeam=first.toUpperCase().includes("SEBULU");
+    if(isTeam) document.getElementById("apply-team-name").textContent=first;
+    count++;
+    const tr=document.createElement("tr");
+    tr.style.background=isTeam?"#e0f2fe":"";
+    tr.style.fontWeight=isTeam?"800":"600";
+    let html=`<td class="center">${isTeam?"★":count}</td>`;
+    for(let c=0;c<heads.length;c++){
+      const raw=r[c];
+      const s=raw!==undefined&&raw!==null?String(raw).trim():"";
+      if(c===0) html+=`<td>${s||"-"}</td>`;
+      else {
+        const isZero=s==="0"||(c>=2&&cleanNumber(s)===0);
+        html+=`<td class="center ${isZero?"zero-cell":""}">${s!==""?s:"0"}</td>`;
+      }
+    }
+    tr.innerHTML=html;
+    tbody.appendChild(tr);
+  }
+  document.getElementById("apply-total-rows").textContent=count+" Baris";
+  return count>0;
+}
+
+function populateCRODropdown(names){
+  const sel=document.getElementById("fpd-cro-select");
+  const cur=sel.value;
+  const uniq=[...new Set(names.filter(n=>n&&n.trim()!==""))].sort((a,b)=>a.localeCompare(b,"id"));
+  sel.innerHTML=`<option value="">-- Semua Nama CRO (${uniq.length}) --</option>`;
+  uniq.forEach(n=>{const o=document.createElement("option");o.value=n;o.textContent=n;sel.appendChild(o)});
+  if(uniq.includes(cur)) sel.value=cur;
+}
+function onSelectCROFilter(){
+  document.getElementById("fpd-cro-search").value=document.getElementById("fpd-cro-select").value;
+  applyFPDBottomFilter();
+}
+function resetFPDBottomFilter(){
+  document.getElementById("fpd-cro-search").value="";
+  document.getElementById("fpd-cro-select").value="";
+  applyFPDBottomFilter();
+}
+function applyFPDBottomFilter(){
+  const kw=String(document.getElementById("fpd-cro-search").value||"").trim().toLowerCase();
+  const tbody=document.getElementById("fpd-bottom-tbody");
+  const filtered=fpdBottomRecords.filter(it=>!kw||String(it.cro||"").toLowerCase().includes(kw));
+  document.getElementById("fpd-bottom-count").textContent=`Menampilkan ${filtered.length} dari ${fpdBottomRecords.length} data`;
+  if(!filtered.length){
+    tbody.innerHTML=`<tr><td colspan="7" class="center">Tidak ada data konsumen FPD belum bayar untuk CRO "${kw}".</td></tr>`;
+    return;
+  }
+  tbody.innerHTML="";
+  filtered.forEach((it,idx)=>{
+    const pct=String(it.pct||"-"), rem=String(it.rem||"-");
+    const pc=pct.startsWith("-")?"neg":"";
+    const rc=rem.startsWith("-")?"neg":(!isNaN(Number(rem))&&Number(rem)>0?"pos":"");
+    const tr=document.createElement("tr");
+    tr.innerHTML=`<td class="center">${idx+1}</td><td style="font-weight:800;color:#0c4a6e">${it.cro||"-"}</td><td>${it.consumer||"-"}</td><td class="num neg">${formatID(it.loan)}</td><td class="center ${pc}">${pct}</td><td class="center ${rc}">${rem}</td><td class="center"><span class="badge badge-unpaid">${it.status||"Belum Bayar"}</span></td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function renderFPDTopFromTargetSheet(rawRows){
+  const rows=trimEmptyTrailingCols(rawRows);
+  const thead=document.getElementById("fpd-top-thead"), tbody=document.getElementById("fpd-top-tbody");
+  if(!rows.length){
+    thead.innerHTML=`<tr><th class="center fpd-th-blue">No</th><th class="fpd-th-blue">Data</th></tr>`;
+    tbody.innerHTML=`<tr><td colspan="2" class="center">Tidak ada data pada sheet (gid=1844613568).</td></tr>`;
+    return false;
+  }
+  let hIdx=rows.findIndex(r=>r.some(c=>{const u=String(c||"").toUpperCase();return u.includes("ROW LABELS")||u.includes("COUNT OF LOAN")||u==="CRO"||u.includes("LOAN")}));
+  if(hIdx===-1) hIdx=0;
+  const heads=rows[hIdx];
+  thead.innerHTML=`<tr><th class="center fpd-th-blue">No</th>${heads.map((h,i)=>`<th class="${i>0?"center":""} fpd-th-blue">${h||"Kolom "+(i+1)}</th>`).join("")}</tr>`;
+  tbody.innerHTML="";
+  let n=0;
+  for(let i=hIdx+1;i<rows.length;i++){
+    const r=rows[i];
+    const first=String(r[0]||"").trim();
+    if(!first) continue;
+    const isTotal=first.toUpperCase().includes("GRAND TOTAL")||first.toUpperCase()==="TOTAL";
+    if(!isTotal) n++;
+    const tr=document.createElement("tr");
+    if(isTotal){tr.style.background="#e0f2fe";tr.style.fontWeight="900"}
+    let html=`<td class="center">${isTotal?"Σ":n}</td>`;
+    for(let c=0;c<heads.length;c++){
+      const v=r[c]!==undefined&&r[c]!==""?r[c]:"-";
+      const s=String(v).trim();
+      const z=s==="0"?"zero-cell":(s.startsWith("-")?"neg":"");
+      html+=`<td class="${c>0?"center":""} ${z}">${v}</td>`;
+    }
+    tr.innerHTML=html;
+    tbody.appendChild(tr);
+  }
+  return n>0;
+}
+
+function renderFPDBottomFromFPDSheet(rawRows){
+  const rows=trimEmptyTrailingCols(rawRows);
+  if(!rows.length) return false;
+  let hIdx=rows.findIndex(r=>r.some(c=>{const u=String(c||"").toUpperCase();return u.includes("ROW LABELS")||u.includes("COUNT OF LOAN")||u==="CRO"||u.includes("CUSTOMER")}));
+  if(hIdx===-1) hIdx=0;
+  const hr=rows[hIdx].map(c=>String(c||"").trim().toUpperCase());
+  const croI=hr.findIndex(h=>h==="CRO"||h.includes("ROW LABELS")||h.includes("NAMA CRO"));
+  const custI=hr.findIndex(h=>h.includes("CUSTOMER")||h.includes("KONSUMEN"));
+  const loanI=hr.findIndex(h=>h.includes("COUNT OF LOAN")||h==="LOAN"||h==="FPD");
+  const statI=hr.findIndex(h=>h==="STAT"||h.includes("STATUS"));
+  const bayarI=hr.findIndex(h=>h==="BAYAR");
+
+  let n=0,totalLoan=0,highest=-1,highestCRO="-";
+  const counts={},list=[],items=[];
+
+  for(let i=hIdx+1;i<rows.length;i++){
+    const r=rows[i];
+    const first=String(r[0]||"").trim();
+    if(!first) continue;
+    if(first.toUpperCase().includes("GRAND TOTAL")||first.toUpperCase()==="TOTAL") continue;
+    n++;
+    const cro=croI>=0?String(r[croI]||"").trim():first;
+    const cust=custI>=0?String(r[custI]||"").trim():"";
+    const rawLoan=loanI>=0?r[loanI]:r[1];
+    const loan=loanI>=0&&hr[loanI]==="LOAN"?1:Math.max(cleanNumber(rawLoan),1);
+    if(cro){list.push(cro);counts[cro]=(counts[cro]||0)+loan;totalLoan+=loan}
+    const stat=statI>=0?String(r[statI]||"").trim():"";
+    const bayar=bayarI>=0?cleanNumber(r[bayarI]):0;
+    const unpaid=stat.startsWith("-")||bayar===0||String(r[5]||"").toLowerCase().includes("belum");
+    items.push({cro:cro||"-",consumer:cust||`Beban FPD (${loan} Loan)`,loan,pct:stat||"-",rem:bayar?formatID(bayar):"0",status:unpaid?"Belum Bayar":(stat||"Terdata")});
+  }
+  Object.entries(counts).forEach(([name,c])=>{if(c>highest){highest=c;highestCRO=`${name} (${c})`}});
+
+  fpdBottomRecords=items;
+  populateCRODropdown(list);
+  applyFPDBottomFilter();
+  document.getElementById("fpd-total-loan").textContent=formatID(totalLoan);
+  document.getElementById("fpd-total-cro").textContent=new Set(list).size+" CRO";
+  document.getElementById("fpd-top-cro").textContent=highest>=0?highestCRO:"-";
+  return n>0;
+}
+
+const SHEET_ID="16wUPirwl-UZfr-ao167vxDehFVEcaAyMOqZi4sKwXSk";
+const GIDS={dashboard:"111500474",apply:"969501631",fpdTop:"1844613568",fpdBottom:"1807930584"};
+
+function fetchSheetViaJSONP(gid){
+  return new Promise((resolve,reject)=>{
+    const sid=`gviz-script-${gid}`;
+    const old=document.getElementById(sid);
+    if(old) old.remove();
+    const cb=`gvizCb_${gid}_${Date.now()}`;
+    window[cb]=function(resp){
+      delete window[cb];
+      if(!resp||resp.status==="error"||!resp.table){reject(new Error("GViz gagal untuk gid "+gid));return}
+      resolve(resp.table.rows.map(r=>(r.c||[]).map(cell=>{
+        if(!cell) return "";
+        return cell.f!==undefined&&cell.f!==null?cell.f:(cell.v!==null&&cell.v!==undefined?cell.v:"");
+      })));
     };
-
-    let currentSales = [
-      { no: 1,  name: "AFRILYA TASYA",            target: 30000000,  actual: 200000000, gap: 170000000,  ach: 667 },
-      { no: 2,  name: "DIAN NURANI PUTRI ANDIKA", target: 100000000, actual: 101968979, gap: 1968979,    ach: 102 },
-      { no: 3,  name: "YULI MAHARANI",            target: 125000000, actual: 87785341,  gap: -37214659,  ach: 70 },
-      { no: 4,  name: "KARTIKA",                  target: 30000000,  actual: 64382963,  gap: 34382963,   ach: 215 },
-      { no: 5,  name: "PUTRI AMELLIA",            target: 75000000,  actual: 51715279,  gap: -23284721,  ach: 69 },
-      { no: 6,  name: "ROSADI",                   target: 150000000, actual: 51606688,  gap: -98393312,  ach: 34 },
-      { no: 7,  name: "LILIK KUMALA DEWI",        target: 150000000, actual: 50761167,  gap: -99238833,  ach: 34 },
-      { no: 8,  name: "LISA APRILIA",             target: 50000000,  actual: 38560020,  gap: -11439980,  ach: 77 },
-      { no: 9,  name: "YENDINA GIRSANG",          target: 100000000, actual: 38114485,  gap: -61885515,  ach: 38 },
-      { no: 10, name: "MUHAMMAD ADI PRATAMA",     target: 30000000,  actual: 22000138,  gap: -7999862,   ach: 73 },
-      { no: 11, name: "JENSI NORIN KARAPA",       target: 30000000,  actual: 18313787,  gap: -11686213,  ach: 61 },
-      { no: 12, name: "DAYANG APRILLITA",         target: 50000000,  actual: 18000000,  gap: -32000000,  ach: 36 },
-      { no: 13, name: "YULYA ISMAWATI",           target: 30000000,  actual: 11478062,  gap: -18521938,  ach: 38 }
-    ];
-
-    let fpdBottomRecords = [];
-
-    const towerEl = document.getElementById("tower-windows");
-    for (let i = 0; i < 32; i++) {
-      const pane = document.createElement("div");
-      pane.className = "window-pane";
-      towerEl.appendChild(pane);
-    }
-
-    function formatID(num) {
-      return Number(num || 0).toLocaleString("id-ID");
-    }
-
-    function formatShortRupiah(num) {
-      const n = Number(num || 0);
-      if (n >= 1000000000) return "Rp " + (n / 1000000000).toFixed(2).replace(".", ",") + " M";
-      if (n >= 1000000) return "Rp " + (n / 1000000).toFixed(1).replace(".", ",") + " Jt";
-      return "Rp " + formatID(n);
-    }
-
-    function getStatusBadge(ach) {
-      if (ach >= 200) return '<span class="badge badge-champion">👑 Champion</span>';
-      if (ach >= 100) return '<span class="badge badge-achieved">Achieved</span>';
-      return '<span class="badge badge-progress">On Progress</span>';
-    }
-
-    function detectGender(fullName) {
-      const upper = (fullName || "").toUpperCase();
-      const maleKeywords = [
-        "MUHAMMAD", "MOHAMMAD", "AHMAD", "ROSADI", "ADI", "PRATAMA",
-        "IRFAN", "NASRULLAH", "BUDI", "ANDI", "RIZKY", "REAZKY", "DEDI",
-        "HENDRA", "AGUS", "JOKO", "BAMBANG", "EKO", "FAJAR", "GALIH",
-        "ILHAM", "KEVIN", "LUKMAN", "NUGROHO", "PUTRA", "RAMA", "SURYA",
-        "TAUFIK", "WAHYU", "YUSUF", "ZAINAL"
-      ];
-      const words = upper.split(/\s+/);
-      for (const w of words) {
-        if (maleKeywords.includes(w)) return "male";
-      }
-      return "female";
-    }
-
-    function getClimberSVG(shirtColor, gender) {
-      const hair = gender === "female"
-        ? `
-          <path d="M17 13 C12 18, 11 30, 16 33 L33 33 C36 28, 35 17, 31 13 Z" fill="#2b1b12"/>
-          <circle cx="17" cy="14" r="3" fill="#f43f5e"/>
-        `
-        : `
-          <path d="M17 16 C17 8, 33 8, 33 16 C31 12, 20 12, 17 16 Z" fill="#1c1917"/>
-        `;
-
-      return `
-        <svg viewBox="0 0 60 68" width="56" height="64" xmlns="http://www.w3.org/2000/svg">
-          <rect x="10" y="27" width="10" height="15" rx="4" fill="#0c4a6e" stroke="#fff" stroke-width="1.5"/>
-          <path d="M31 28 L47 14" stroke="#fdbba1" stroke-width="5" stroke-linecap="round"/>
-          <path d="M30 34 L46 27" stroke="#fdbba1" stroke-width="5" stroke-linecap="round"/>
-          <path d="M23 45 L34 53 L29 62" fill="none" stroke="#1e293b" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M21 46 L16 57 L22 63" fill="none" stroke="#334155" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-          <ellipse cx="30" cy="63" rx="5" ry="3" fill="#f5b817"/>
-          <ellipse cx="22" cy="64" rx="5" ry="3" fill="#f5b817"/>
-          <rect x="18" y="25" width="15" height="21" rx="6" fill="${shirtColor}" stroke="#fff" stroke-width="1.5"/>
-          ${hair}
-          <circle cx="25" cy="17" r="8" fill="#fdbba1"/>
-          <circle cx="28" cy="16" r="1.3" fill="#1e293b"/>
-          <path d="M26 20 Q29 22 31 19" fill="none" stroke="#991b1b" stroke-width="1.4" stroke-linecap="round"/>
-        </svg>
-      `;
-    }
-
-    function getWaitingSVG(shirtColor, gender) {
-      const hair = gender === "female"
-        ? `
-          <path d="M15 11 C10 16, 10 27, 14 30 L30 30 C34 27, 34 16, 29 11 Z" fill="#2b1b12"/>
-          <circle cx="15" cy="12" r="2.6" fill="#f43f5e"/>
-        `
-        : `
-          <path d="M15 14 C15 7, 29 7, 29 14 C27 10, 18 10, 15 14 Z" fill="#1c1917"/>
-        `;
-
-      return `
-        <svg viewBox="0 0 44 54" width="38" height="46" xmlns="http://www.w3.org/2000/svg">
-          <rect x="16" y="38" width="4.5" height="12" rx="2" fill="#1e293b"/>
-          <rect x="23" y="38" width="4.5" height="12" rx="2" fill="#334155"/>
-          <ellipse cx="18" cy="50" rx="4" ry="2.2" fill="#009fe3"/>
-          <ellipse cx="25" cy="50" rx="4" ry="2.2" fill="#009fe3"/>
-          <path d="M14 25 L8 16" stroke="#fdbba1" stroke-width="4" stroke-linecap="round"/>
-          <path d="M30 25 L35 19" stroke="#fdbba1" stroke-width="4" stroke-linecap="round"/>
-          <rect x="14" y="22" width="16" height="18" rx="5" fill="${shirtColor}" stroke="#fff" stroke-width="1.2"/>
-          ${hair}
-          <circle cx="22" cy="14" r="7" fill="#fdbba1"/>
-          <circle cx="20" cy="12.5" r="1.1" fill="#1e293b"/>
-          <circle cx="24" cy="12.5" r="1.1" fill="#1e293b"/>
-          <path d="M20 16.5 Q22 18 24 16.5" fill="none" stroke="#991b1b" stroke-width="1.2" stroke-linecap="round"/>
-        </svg>
-      `;
-    }
-
-    function renderDashboard() {
-      document.getElementById("kpi-target").textContent = formatID(currentSummary.target);
-      document.getElementById("kpi-actual").textContent = formatID(currentSummary.actual);
-      document.getElementById("kpi-gap").textContent = formatID(currentSummary.gap);
-      document.getElementById("kpi-ach").textContent = currentSummary.achievement + "%";
-      document.getElementById("kpi-bar").style.width = Math.min(Math.max(currentSummary.achievement, 0), 100) + "%";
-
-      const sortedByRevenue = [...currentSales].sort((a, b) => b.actual - a.actual);
-      const maxRevenue = Math.max(...sortedByRevenue.map(d => d.actual), 1);
-
-      if (sortedByRevenue.length > 0) {
-        document.getElementById("top-rev-banner").textContent = formatShortRupiah(sortedByRevenue[0].actual);
-      }
-
-      const rankListEl = document.getElementById("ranking-list");
-      rankListEl.innerHTML = "";
-
-      sortedByRevenue.forEach((item, idx) => {
-        const widthPct = Math.min(Math.round((item.actual / maxRevenue) * 100), 100);
-        const medal = idx === 0 ? "🥇 " : idx === 1 ? "🥈 " : idx === 2 ? "🥉 " : `${idx + 1}. `;
-        const div = document.createElement("div");
-        div.className = "rank-item";
-        div.innerHTML = `
-          <div class="rank-top">
-            <span class="rank-name">${medal}${item.name}</span>
-            <span class="rank-rev">${formatShortRupiah(item.actual)}</span>
-          </div>
-          <div class="rank-sub">Revenue: ${formatID(item.actual)} • Ach: ${item.ach}%</div>
-          <div class="mini-bar">
-            <div class="mini-fill" style="width: ${widthPct}%;"></div>
-          </div>
-        `;
-        rankListEl.appendChild(div);
-      });
-
-      const climbersLayer = document.getElementById("climbers-layer");
-      climbersLayer.innerHTML = "";
-      const topClimbers = sortedByRevenue.slice(0, 5);
-      const waitingTeam = sortedByRevenue.slice(5);
-
-      const badgeColors = ["#e11d2f", "#009fe3", "#0369a1", "#d97706", "#0284c7"];
-      const shirtColors = ["#e11d2f", "#009fe3", "#f5b817", "#0284c7", "#16a34a"];
-
-      const minTop = 22;
-      const maxTop = 325;
-      let leftCount = 0;
-      let rightCount = 0;
-
-      topClimbers.forEach((person, idx) => {
-        const ratio = person.actual / maxRevenue;
-        let topPx = Math.round(maxTop - ratio * (maxTop - minTop));
-
-        const isRight = idx % 2 === 0;
-        if (isRight) {
-          topPx = Math.max(topPx, rightCount * 115 + 18);
-          rightCount++;
-        } else {
-          topPx = Math.max(topPx, leftCount * 125 + 48);
-          leftCount++;
-        }
-        topPx = Math.min(topPx, 345);
-
-        const sideClass = isRight ? "right-side" : "left-side";
-        const gender = detectGender(person.name);
-
-        const rope = document.createElement("div");
-        rope.className = "rope-line";
-        rope.style.height = (topPx + 22) + "px";
-        rope.style.left = isRight ? "calc(50% + 96px)" : "calc(50% - 99px)";
-        climbersLayer.appendChild(rope);
-
-        const node = document.createElement("div");
-        node.className = `climber-node ${sideClass}`;
-        node.style.top = topPx + "px";
-        node.innerHTML = `
-          <div class="climber-badge" style="background: ${badgeColors[idx % badgeColors.length]};">
-            ${person.name}
-            <small>${formatShortRupiah(person.actual)}</small>
-          </div>
-          <div class="climber-avatar">
-            ${getClimberSVG(shirtColors[idx % shirtColors.length], gender)}
-          </div>
-        `;
-        climbersLayer.appendChild(node);
-      });
-
-      const waitingLayer = document.getElementById("waiting-layer");
-      waitingLayer.innerHTML = "";
-      const waitShirts = ["#009fe3", "#e11d2f", "#f5b817", "#0284c7", "#16a34a", "#0369a1"];
-
-      waitingTeam.forEach((person, idx) => {
-        const gender = detectGender(person.name);
-        const shortName = person.name.split(" ").slice(0, 2).join(" ");
-        const card = document.createElement("div");
-        card.className = "waiter-card";
-        card.title = `${person.name} — Revenue: Rp ${formatID(person.actual)} (${person.ach}%)`;
-        card.innerHTML = `
-          ${getWaitingSVG(waitShirts[idx % waitShirts.length], gender)}
-          <div class="waiter-name">${shortName}</div>
-          <div class="waiter-rev">${formatShortRupiah(person.actual)}</div>
-        `;
-        waitingLayer.appendChild(card);
-      });
-
-      const tbodyEl = document.getElementById("sales-table-body");
-      tbodyEl.innerHTML = "";
-      sortedByRevenue.forEach((item, index) => {
-        const gapClass = item.gap >= 0 ? "pos" : "neg";
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td class="center">${index + 1}</td>
-          <td>${item.name}</td>
-          <td class="num">${formatID(item.target)}</td>
-          <td class="num ${gapClass}">${formatID(item.actual)}</td>
-          <td class="num ${gapClass}">${formatID(item.gap)}</td>
-          <td class="center">${item.ach}%</td>
-          <td class="center">${getStatusBadge(item.ach)}</td>
-        `;
-        tbodyEl.appendChild(tr);
-      });
-    }
-
-    function parseCSVLine(line) {
-      const result = [];
-      let cur = "";
-      let inQuotes = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') {
-          inQuotes = !inQuotes;
-        } else if (ch === "," && !inQuotes) {
-          result.push(cur.trim());
-          cur = "";
-        } else {
-          cur += ch;
-        }
-      }
-      result.push(cur.trim());
-      return result;
-    }
-
-    function cleanNumber(val) {
-      if (typeof val === "number") return Math.round(val);
-      if (!val) return 0;
-      const cleaned = String(val)
-        .replace(/,/g, "")
-        .replace(/%/g, "")
-        .replace(/Rp/gi, "")
-        .replace(/\s+/g, "")
-        .trim();
-      if (!cleaned || cleaned === "-") return 0;
-      return Math.round(parseFloat(cleaned)) || 0;
-    }
-
-    function applyDashboardRows(rows) {
-      const parsedSales = [];
-      let seqNo = 1;
-
-      for (let i = 0; i < rows.length; i++) {
-        const row = rows[i];
-        if (!row || row.length < 5) continue;
-
-        const colA = String(row[0] || "").trim();
-        const colB = String(row[1] || "").trim();
-        const upperA = colA.toUpperCase();
-        const upperB = colB.toUpperCase();
-
-        if (upperA === "MARKETING" || upperB === "BULANAN" || upperA === "NO") continue;
-
-        if (upperA.includes("SEBULU + SMD KOTA")) {
-          const tVal = cleanNumber(row[1]);
-          const aVal = cleanNumber(row[2]);
-          const gVal = cleanNumber(row[3]);
-          const pVal = cleanNumber(row[4]);
-          currentSummary = {
-            teamName: colA,
-            target: tVal,
-            actual: aVal,
-            gap: gVal,
-            achievement: pVal || (tVal > 0 ? Math.round((aVal / tVal) * 100) : 0)
-          };
-          document.getElementById("sub-branch").textContent = `${colA} • PT. KB Finansia Multi Finance`;
-          continue;
-        }
-
-        if (colA.length > 1 && isNaN(Number(colA)) && /[A-Z]/i.test(colA)) {
-          const targetVal = cleanNumber(row[1]);
-          const actualVal = cleanNumber(row[2]);
-          const gapVal = cleanNumber(row[3]);
-          const achVal = cleanNumber(row[4]);
-
-          if (targetVal > 0 || actualVal > 0) {
-            parsedSales.push({
-              no: seqNo++,
-              name: colA,
-              target: targetVal,
-              actual: actualVal,
-              gap: gapVal,
-              ach: achVal || (targetVal > 0 ? Math.round((actualVal / targetVal) * 100) : 0)
-            });
-            continue;
-          }
-        }
-
-        const noVal = parseInt(colA, 10);
-        if (!isNaN(noVal) && noVal > 0 && colB.length > 1) {
-          parsedSales.push({
-            no: noVal,
-            name: colB,
-            target: cleanNumber(row[2]),
-            actual: cleanNumber(row[3]),
-            gap: cleanNumber(row[4]),
-            ach: cleanNumber(row[5])
-          });
-        }
-      }
-
-      if (parsedSales.length > 0) {
-        currentSales = parsedSales;
-        renderDashboard();
-        return true;
-      }
-      return false;
-    }
-
-    function trimEmptyTrailingCols(rows) {
-      let maxCol = 0;
-      rows.forEach(r => {
-        for (let c = r.length - 1; c >= 0; c--) {
-          if (String(r[c] || "").trim() !== "") {
-            if (c + 1 > maxCol) maxCol = c + 1;
-            break;
-          }
-        }
-      });
-      return rows
-        .map(r => r.slice(0, maxCol))
-        .filter(r => r.some(cell => String(cell || "").trim() !== ""));
-    }
-
-    // Format header kolom tanggal 1..31 & warna merah jika nilai 0 pada tabel APPLY LIMIT
-    function renderApplyLimitRows(rawRows) {
-      const rows = trimEmptyTrailingCols(rawRows);
-      if (!rows.length) return false;
-
-      let dateHeaderIdx = rows.findIndex(r =>
-        r.some(c => String(c || "").trim() === "1") &&
-        r.some(c => String(c || "").trim() === "2")
-      );
-      if (dateHeaderIdx === -1) {
-        dateHeaderIdx = rows.findIndex(r =>
-          r.some(c => String(c || "").toUpperCase().includes("MARKETING"))
-        );
-      }
-      if (dateHeaderIdx === -1) dateHeaderIdx = 0;
-
-      const srcHeaders = rows[dateHeaderIdx];
-      const totalCols = Math.max(srcHeaders.length, 33); // Kolom A=Marketing, B=TOTAL, C..AG=Tanggal 1..31
-
-      const normalizedHeaders = [];
-      for (let c = 0; c < totalCols; c++) {
-        if (c === 0) {
-          normalizedHeaders.push("Marketing");
-        } else if (c === 1) {
-          normalizedHeaders.push("TOTAL");
-        } else {
-          const dayNum = c - 1; // c=2 -> 1, c=3 -> 2, ..., c=32 -> 31
-          const hVal = String(srcHeaders[c] || "").trim();
-          normalizedHeaders.push(/^\d{1,2}$/.test(hVal) ? hVal : String(dayNum));
-        }
-      }
-
-      const thead = document.getElementById("apply-thead");
-      const tbody = document.getElementById("apply-tbody");
-
-      thead.innerHTML = `<tr><th class="center">No</th>${normalizedHeaders
-        .map((h, idx) => `<th class="${idx > 0 ? "center" : ""}">${h}</th>`)
-        .join("")}</tr>`;
-
-      tbody.innerHTML = "";
-      let count = 0;
-
-      for (let i = dateHeaderIdx + 1; i < rows.length; i++) {
-        const r = rows[i];
-        const firstVal = String(r[0] || "").trim();
-        if (!firstVal || firstVal.toUpperCase() === "MARKETING" || firstVal.toUpperCase() === "TANGGAL") continue;
-
-        const isTeamRow = firstVal.toUpperCase().includes("SEBULU");
-        if (isTeamRow) {
-          document.getElementById("apply-team-name").textContent = firstVal;
-        }
-
-        count++;
-        const tr = document.createElement("tr");
-        tr.style.background = isTeamRow ? "#e0f2fe" : "";
-        tr.style.fontWeight = isTeamRow ? "800" : "600";
-
-        let cellsHtml = `<td class="center">${isTeamRow ? "★" : count}</td>`;
-
-        for (let c = 0; c < normalizedHeaders.length; c++) {
-          const rawCell = r[c];
-          const strCell = rawCell !== undefined && rawCell !== null ? String(rawCell).trim() : "";
-
-          if (c === 0) {
-            cellsHtml += `<td>${strCell || "-"}</td>`;
-          } else {
-            const numVal = cleanNumber(strCell);
-            const isZero = strCell === "0" || (c >= 2 && numVal === 0);
-            const zeroClass = isZero ? "zero-cell" : "";
-            const displayVal = strCell !== "" ? strCell : "0";
-            cellsHtml += `<td class="center ${zeroClass}">${displayVal}</td>`;
-          }
-        }
-
-        tr.innerHTML = cellsHtml;
-        tbody.appendChild(tr);
-      }
-
-      document.getElementById("apply-total-rows").textContent = count + " Baris";
-      return count > 0;
-    }
-
-    function populateCRODropdown(croNames) {
-      const selectEl = document.getElementById("fpd-cro-select");
-      const currentVal = selectEl.value;
-      const uniqueNames = [...new Set(croNames.filter(n => n && n.trim() !== ""))].sort((a, b) =>
-        a.localeCompare(b, "id")
-      );
-
-      selectEl.innerHTML = `<option value="">-- Semua Nama CRO (${uniqueNames.length}) --</option>`;
-      uniqueNames.forEach(name => {
-        const opt = document.createElement("option");
-        opt.value = name;
-        opt.textContent = name;
-        selectEl.appendChild(opt);
-      });
-
-      if (uniqueNames.includes(currentVal)) {
-        selectEl.value = currentVal;
-      }
-    }
-
-    function onSelectCROFilter() {
-      const selectEl = document.getElementById("fpd-cro-select");
-      const searchEl = document.getElementById("fpd-cro-search");
-      searchEl.value = selectEl.value;
-      applyFPDBottomFilter();
-    }
-
-    function resetFPDBottomFilter() {
-      document.getElementById("fpd-cro-search").value = "";
-      document.getElementById("fpd-cro-select").value = "";
-      applyFPDBottomFilter();
-    }
-
-    function applyFPDBottomFilter() {
-      const keyword = String(document.getElementById("fpd-cro-search").value || "")
-        .trim()
-        .toLowerCase();
-      const tbody = document.getElementById("fpd-bottom-tbody");
-      const countLabel = document.getElementById("fpd-bottom-count");
-
-      const filtered = fpdBottomRecords.filter(item => {
-        if (!keyword) return true;
-        return String(item.cro || "").toLowerCase().includes(keyword);
-      });
-
-      countLabel.textContent = `Menampilkan ${filtered.length} dari ${fpdBottomRecords.length} data`;
-
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="7" class="center">Tidak ada data konsumen FPD belum bayar untuk CRO "${keyword}".</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = "";
-      filtered.forEach((item, idx) => {
-        const pctStr = String(item.pct || "-");
-        const remStr = String(item.rem || "-");
-        const pctCls = pctStr.startsWith("-") ? "neg" : "";
-        const remCls = remStr.startsWith("-") ? "neg" : (!isNaN(Number(remStr)) && Number(remStr) > 0 ? "pos" : "");
-
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td class="center">${idx + 1}</td>
-          <td style="font-weight:800; color:#0c4a6e;">${item.cro || "-"}</td>
-          <td>${item.consumer || "-"}</td>
-          <td class="num neg">${formatID(item.loan)}</td>
-          <td class="center ${pctCls}">${pctStr}</td>
-          <td class="center ${remCls}">${remStr}</td>
-          <td class="center"><span class="badge badge-unpaid">${item.status || "Belum Bayar"}</span></td>
-        `;
-        tbody.appendChild(tr);
-      });
-    }
-
-    // Tabel Atas: dirender langsung dari gid=1844613568
-    function renderFPDTopFromTargetSheet(rawRows) {
-      const rows = trimEmptyTrailingCols(rawRows);
-      const thead = document.getElementById("fpd-top-thead");
-      const tbody = document.getElementById("fpd-top-tbody");
-
-      if (!rows.length) {
-        thead.innerHTML = `<tr><th class="center fpd-th-blue">No</th><th class="fpd-th-blue">Data</th></tr>`;
-        tbody.innerHTML = `<tr><td colspan="2" class="center">Tidak ada data pada sheet (gid=1844613568).</td></tr>`;
-        return false;
-      }
-
-      let headerIdx = rows.findIndex(r =>
-        r.some(c => {
-          const up = String(c || "").toUpperCase();
-          return up.includes("ROW LABELS") || up.includes("COUNT OF LOAN") || up === "CRO" || up.includes("LOAN");
-        })
-      );
-      if (headerIdx === -1) headerIdx = 0;
-
-      const headers = rows[headerIdx];
-      thead.innerHTML = `<tr><th class="center fpd-th-blue">No</th>${headers
-        .map((h, idx) => `<th class="${idx > 0 ? "center" : ""} fpd-th-blue">${h || "Kolom " + (idx + 1)}</th>`)
-        .join("")}</tr>`;
-
-      tbody.innerHTML = "";
-      let rowNum = 0;
-      for (let i = headerIdx + 1; i < rows.length; i++) {
-        const r = rows[i];
-        const firstVal = String(r[0] || "").trim();
-        if (!firstVal) continue;
-
-        const isTotal = firstVal.toUpperCase().includes("GRAND TOTAL") || firstVal.toUpperCase() === "TOTAL";
-        if (!isTotal) rowNum++;
-
-        const tr = document.createElement("tr");
-        if (isTotal) {
-          tr.style.background = "#e0f2fe";
-          tr.style.fontWeight = "900";
-        }
-
-        let cellsHtml = `<td class="center">${isTotal ? "Σ" : rowNum}</td>`;
-        for (let c = 0; c < headers.length; c++) {
-          const val = r[c] !== undefined && r[c] !== "" ? r[c] : "-";
-          const strVal = String(val).trim();
-          const zeroCls = strVal === "0" ? "zero-cell" : (strVal.startsWith("-") ? "neg" : "");
-          cellsHtml += `<td class="${c > 0 ? "center" : ""} ${zeroCls}">${val}</td>`;
-        }
-        tr.innerHTML = cellsHtml;
-        tbody.appendChild(tr);
-      }
-
-      return rowNum > 0;
-    }
-
-    // Tabel Bawah & Summary KPI: dirender dari sheet FPD (gid=1807930584)
-    function renderFPDBottomFromFPDSheet(rawRows) {
-      const rows = trimEmptyTrailingCols(rawRows);
-      if (!rows.length) return false;
-
-      let headerIdx = rows.findIndex(r =>
-        r.some(c => {
-          const up = String(c || "").toUpperCase();
-          return up.includes("ROW LABELS") || up.includes("COUNT OF LOAN") || up === "CRO" || up.includes("CUSTOMER");
-        })
-      );
-      if (headerIdx === -1) headerIdx = 0;
-
-      const headerRow = rows[headerIdx].map(c => String(c || "").trim().toUpperCase());
-      const croColIdx = headerRow.findIndex(h => h === "CRO" || h.includes("ROW LABELS") || h.includes("NAMA CRO"));
-      const custColIdx = headerRow.findIndex(h => h.includes("CUSTOMER") || h.includes("KONSUMEN"));
-      const loanColIdx = headerRow.findIndex(h => h.includes("COUNT OF LOAN") || h === "LOAN" || h === "FPD");
-      const statColIdx = headerRow.findIndex(h => h === "STAT" || h.includes("STATUS"));
-      const bayarColIdx = headerRow.findIndex(h => h === "BAYAR");
-
-      let rowNum = 0;
-      let totalLoan = 0;
-      let highestLoan = -1;
-      let highestCRO = "-";
-      const croCounts = {};
-      const croList = [];
-      const builtBottomItems = [];
-
-      for (let i = headerIdx + 1; i < rows.length; i++) {
-        const r = rows[i];
-        const firstVal = String(r[0] || "").trim();
-        if (!firstVal) continue;
-
-        const isGrandTotal = firstVal.toUpperCase().includes("GRAND TOTAL") || firstVal.toUpperCase() === "TOTAL";
-        if (isGrandTotal) continue;
-
-        rowNum++;
-        const croName = croColIdx >= 0 ? String(r[croColIdx] || "").trim() : firstVal;
-        const custName = custColIdx >= 0 ? String(r[custColIdx] || "").trim() : "";
-        const rawLoan = loanColIdx >= 0 ? r[loanColIdx] : r[1];
-        const loanVal = loanColIdx >= 0 && headerRow[loanColIdx] === "LOAN" ? 1 : Math.max(cleanNumber(rawLoan), 1);
-
-        if (croName) {
-          croList.push(croName);
-          croCounts[croName] = (croCounts[croName] || 0) + loanVal;
-          totalLoan += loanVal;
-        }
-
-        const statVal = statColIdx >= 0 ? String(r[statColIdx] || "").trim() : "";
-        const bayarVal = bayarColIdx >= 0 ? cleanNumber(r[bayarColIdx]) : 0;
-        const isUnpaid =
-          statVal.startsWith("-") ||
-          bayarVal === 0 ||
-          String(r[5] || "").toLowerCase().includes("belum");
-
-        builtBottomItems.push({
-          cro: croName || "-",
-          consumer: custName || `Beban FPD (${loanVal} Loan)`,
-          loan: loanVal,
-          pct: statVal || "-",
-          rem: bayarVal ? formatID(bayarVal) : "0",
-          status: isUnpaid ? "Belum Bayar" : (statVal || "Terdata")
-        });
-      }
-
-      Object.entries(croCounts).forEach(([name, cnt]) => {
-        if (cnt > highestLoan) {
-          highestLoan = cnt;
-          highestCRO = `${name} (${cnt})`;
-        }
-      });
-
-      fpdBottomRecords = builtBottomItems;
-      populateCRODropdown(croList);
-      applyFPDBottomFilter();
-
-      document.getElementById("fpd-total-loan").textContent = formatID(totalLoan);
-      document.getElementById("fpd-total-cro").textContent = new Set(croList).size + " CRO";
-      document.getElementById("fpd-top-cro").textContent = highestLoan >= 0 ? highestCRO : "-";
-      return rowNum > 0;
-    }
-
-    const SHEET_ID = "16wUPirwl-UZfr-ao167vxDehFVEcaAyMOqZi4sKwXSk";
-    const GIDS = {
-      dashboard: "111500474",
-      apply: "969501631",
-      fpdTop: "1844613568",
-      fpdBottom: "1807930584"
-    };
-
-    function fetchSheetViaJSONP(gid) {
-      return new Promise((resolve, reject) => {
-        const scriptId = `gviz-script-${gid}`;
-        const oldScript = document.getElementById(scriptId);
-        if (oldScript) oldScript.remove();
-
-        const cbName = `gvizCb_${gid}_${Date.now()}`;
-        window[cbName] = function (resp) {
-          delete window[cbName];
-          if (!resp || resp.status === "error" || !resp.table) {
-            reject(new Error("GViz gagal untuk gid " + gid));
-            return;
-          }
-          const rows = resp.table.rows.map(r =>
-            (r.c || []).map(cell => {
-              if (!cell) return "";
-              return cell.f !== undefined && cell.f !== null ? cell.f : (cell.v !== null && cell.v !== undefined ? cell.v : "");
-            })
-          );
-          resolve(rows);
-        };
-
-        const script = document.createElement("script");
-        script.id = scriptId;
-        script.src = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${gid}&tqx=out:json;responseHandler:${cbName}&t=${Date.now()}`;
-        script.onerror = () => {
-          delete window[cbName];
-          reject(new Error("Gagal memuat script Google Sheets"));
-        };
-        document.body.appendChild(script);
-      });
-    }
-
-    async function fetchSheetRows(gid) {
-      const csvUrl = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${gid}&t=${Date.now()}`;
-      try {
-        const res = await fetch(csvUrl, { cache: "no-store" });
-        if (!res.ok) throw new Error("CSV gagal");
-        const text = await res.text();
-        return text.split(/\r?\n/).map(parseCSVLine);
-      } catch (e) {
-        return await fetchSheetViaJSONP(gid);
-      }
-    }
-
-    async function syncAllSheets(isManual = false) {
-      const btn = document.getElementById("btn-sync");
-      if (isManual && btn) {
-        btn.textContent = "⏳ Menyinkronkan...";
-        btn.disabled = true;
-      }
-
-      try {
-        const [dashRows, applyRows, fpdTopRows, fpdBottomRows] = await Promise.all([
-          fetchSheetRows(GIDS.dashboard),
-          fetchSheetRows(GIDS.apply),
-          fetchSheetRows(GIDS.fpdTop),
-          fetchSheetRows(GIDS.fpdBottom)
-        ]);
-
-        applyDashboardRows(dashRows);
-        renderApplyLimitRows(applyRows);
-        renderFPDTopFromTargetSheet(fpdTopRows);
-        renderFPDBottomFromFPDSheet(fpdBottomRows);
-
-        const timeStr = new Date().toLocaleTimeString("id-ID", {
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit"
-        });
-        document.getElementById("data-source-note").textContent =
-          `Sumber data: Google Sheets (DASHBOARD, APPLY LIMIT & FPD) • Terakhir sinkron: ${timeStr} (Auto-sync tiap 30 detik)`;
-      } catch (err) {
-        document.getElementById("data-source-note").textContent =
-          "Sumber data: Sebagian data menggunakan cadangan lokal (pastikan Google Sheets diset 'Anyone with the link can view')";
-        renderDashboard();
-      } finally {
-        if (isManual && btn) {
-          btn.textContent = "🔄 Sync Semua Sheet";
-          btn.disabled = false;
-        }
-      }
-    }
-
+    const s=document.createElement("script");
+    s.id=sid;
+    s.src=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?gid=${gid}&tqx=out:json;responseHandler:${cb}&t=${Date.now()}`;
+    s.onerror=()=>{delete window[cb];reject(new Error("Gagal memuat script Google Sheets"))};
+    document.body.appendChild(s);
+  });
+}
+
+async function fetchSheetRows(gid){
+  const url=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/export?format=csv&gid=${gid}&t=${Date.now()}`;
+  try{
+    const res=await fetch(url,{cache:"no-store"});
+    if(!res.ok) throw new Error("CSV gagal");
+    return (await res.text()).split(/\r?\n/).map(parseCSVLine);
+  }catch(e){
+    return await fetchSheetViaJSONP(gid);
+  }
+}
+
+async function syncAllSheets(isManual=false){
+  const btn=document.getElementById("btn-sync");
+  if(isManual&&btn){btn.textContent="⏳ Menyinkronkan...";btn.disabled=true}
+  try{
+    const [d,a,ft,fb]=await Promise.all([
+      fetchSheetRows(GIDS.dashboard),fetchSheetRows(GIDS.apply),
+      fetchSheetRows(GIDS.fpdTop),fetchSheetRows(GIDS.fpdBottom)
+    ]);
+    applyDashboardRows(d);
+    renderApplyLimitRows(a);
+    renderFPDTopFromTargetSheet(ft);
+    renderFPDBottomFromFPDSheet(fb);
+    const t=new Date().toLocaleTimeString("id-ID",{hour:"2-digit",minute:"2-digit",second:"2-digit"});
+    document.getElementById("data-source-note").textContent=`Sumber data: Google Sheets (DASHBOARD, APPLY LIMIT & FPD) • Terakhir sinkron: ${t} (Auto-sync tiap 30 detik)`;
+  }catch(err){
+    document.getElementById("data-source-note").textContent="Sumber data: Sebagian data menggunakan cadangan lokal (pastikan Google Sheets diset 'Anyone with the link can view')";
     renderDashboard();
-    syncAllSheets(false);
-    setInterval(() => syncAllSheets(false), 30000);
-  </script>
+  }finally{
+    if(isManual&&btn){btn.textContent="🔄 Sync Semua Sheet";btn.disabled=false}
+  }
+}
+
+renderDashboard();
+syncAllSheets(false);
+setInterval(()=>syncAllSheets(false),30000);
+</script>
 </body>
 </html>
